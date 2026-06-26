@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AriseLabs — DTM Tayyorgarlik Platformasi</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/main.css">
+<style>
+.hero{min-height:100vh;display:flex;align-items:center;padding:80px 5% 60px;position:relative;overflow:hidden;gap:4rem;justify-content:space-between;}
+#heroCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;}
+.hero-glow{position:absolute;border-radius:50%;filter:blur(100px);pointer-events:none;}
+.g1{width:500px;height:500px;background:rgba(124,92,255,.18);top:-100px;left:-80px;z-index:0;}
+.g2{width:400px;height:400px;background:rgba(168,85,247,.12);bottom:-60px;right:5%;z-index:0;}
+[data-theme="light"] .g1{background:rgba(124,92,255,.1);}
+[data-theme="light"] .g2{background:rgba(168,85,247,.07);}
+.hero-content{position:relative;z-index:2;max-width:580px;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(124,92,255,.15);border:1px solid rgba(124,92,255,.4);border-radius:24px;padding:7px 16px;font-size:13px;font-weight:600;color:var(--purple);margin-bottom:1.6rem;animation:fadeUp .7s ease both;}
+.hero-h1{font-size:clamp(40px,6vw,76px);font-weight:900;line-height:1.05;margin-bottom:1.2rem;animation:fadeUp .8s .05s ease both;}
+.hero-h1 em{font-style:normal;background:linear-gradient(90deg,var(--purple),#c084fc,#60a5fa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hero-sub{font-size:16px;color:var(--text2);line-height:1.7;max-width:480px;margin-bottom:2rem;animation:fadeUp .9s .1s ease both;}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:2.5rem;animation:fadeUp 1s .15s ease both;}
+.hero-counters{display:flex;gap:2rem;animation:fadeUp 1s .2s ease both;}
+.hc-n{font-size:26px;font-weight:800;color:var(--text);font-family:var(--mono);}
+.hc-l{font-size:12px;color:var(--text3);}
+.hero-card{position:relative;z-index:2;flex-shrink:0;animation:fadeUp .9s .1s ease both;}
+.preview-card{background:var(--card-b);border:1px solid var(--border);border-radius:20px;padding:18px;width:320px;box-shadow:var(--shadow);}
+[data-theme="light"] .preview-card{background:rgba(255,255,255,.95);}
+.pc-head{display:flex;align-items:center;gap:6px;margin-bottom:14px;}
+.pc-dot{width:10px;height:10px;border-radius:50%;}
+.pc-dot.r{background:#ef4444;}.pc-dot.y{background:#f59e0b;}.pc-dot.g{background:#22c55e;}
+.pc-ttl{flex:1;text-align:center;font-size:13px;font-weight:600;color:var(--text2);}
+.pc-timer{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--purple);background:var(--purpleD);padding:3px 10px;border-radius:8px;}
+.pc-q{font-size:13px;font-weight:600;color:var(--text);line-height:1.5;margin-bottom:12px;}
+.pc-opts{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;}
+.pc-opt{padding:8px 11px;border-radius:9px;font-size:12px;font-weight:500;border:1.5px solid var(--border);color:var(--text2);}
+.pc-sel{border-color:var(--purple);background:var(--purpleD);color:var(--purple);}
+.pc-bar{height:4px;background:var(--border);border-radius:2px;margin-bottom:10px;overflow:hidden;}
+.pc-bar-fill{height:100%;background:linear-gradient(90deg,var(--purple),#c084fc);border-radius:2px;}
+.pc-foot{display:flex;justify-content:space-between;align-items:center;}
+.pc-score{font-size:13px;font-weight:600;color:var(--green);}
+.float-tag{position:absolute;background:var(--card-b);border:1px solid var(--border);border-radius:10px;padding:7px 13px;font-size:12px;font-weight:600;white-space:nowrap;}
+[data-theme="light"] .float-tag{background:rgba(255,255,255,.95);}
+.ft1{top:-14px;right:10px;}.ft2{bottom:30px;right:-18px;}.ft3{bottom:-14px;left:10px;}.ft4{top:35%;left:-18px;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+
+/* features */
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;}
+.feat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.8rem;transition:all .25s;}
+.feat-card:hover{border-color:var(--border-h);transform:translateY(-5px);box-shadow:var(--shadow);}
+.feat-icon{font-size:34px;margin-bottom:12px;}
+.feat-card h3{font-size:17px;font-weight:700;margin-bottom:8px;}
+.feat-card p{font-size:13px;color:var(--text2);line-height:1.7;}
+
+/* subjects */
+.subjects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;}
+.subj-card{border-radius:18px;padding:24px;border:2px solid var(--border);transition:all .25s;cursor:pointer;text-decoration:none;display:block;}
+.subj-card:hover{transform:translateY(-5px);box-shadow:var(--shadow);}
+.subj-card.english{border-top:4px solid var(--purple);}.subj-card.english:hover{border-color:var(--purple);}
+.subj-card.math{border-top:4px solid #3b82f6;}.subj-card.math:hover{border-color:#3b82f6;}
+.subj-card.history{border-top:4px solid #f59e0b;}.subj-card.history:hover{border-color:#f59e0b;}
+.subj-icon{font-size:2.4rem;margin-bottom:12px;}
+.subj-title{font-size:20px;font-weight:800;margin-bottom:6px;color:var(--text);}
+.subj-desc{font-size:13px;color:var(--text2);margin-bottom:14px;line-height:1.6;}
+.subj-tags{display:flex;flex-wrap:wrap;gap:6px;}
+.subj-tag{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:3px 10px;font-size:11px;font-weight:600;color:var(--text2);}
+
+/* pricing */
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;max-width:820px;}
+.price-card{background:var(--card);border:1.5px solid var(--border);border-radius:20px;padding:2rem;position:relative;transition:all .25s;}
+.price-card:hover{transform:translateY(-5px);box-shadow:var(--shadow);}
+.price-pro{background:linear-gradient(135deg,rgba(124,92,255,.2),rgba(192,132,252,.1));border-color:var(--purple);}
+.price-premium{background:linear-gradient(135deg,rgba(245,158,11,.15),rgba(249,115,22,.08));border-color:#f59e0b;}
+.pc-badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);color:#fff;font-size:11px;font-weight:700;padding:4px 14px;border-radius:20px;white-space:nowrap;}
+.pc-badge.rec{background:var(--green);}
+.pc-badge.top{background:linear-gradient(90deg,#f59e0b,#f97316);}
+.pc-name{font-size:22px;font-weight:800;margin-bottom:4px;}
+.pc-price{font-size:34px;font-weight:900;color:var(--text);margin-bottom:4px;font-family:var(--mono);}
+.pc-price span{font-size:14px;font-weight:500;color:var(--text2);font-family:var(--font);}
+.pc-desc{font-size:13px;color:var(--text2);margin-bottom:1.5rem;}
+.pc-list{list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:1.5rem;font-size:13px;}
+.pc-list li{display:flex;align-items:center;gap:7px;}
+.pc-list .y{color:var(--green);}.pc-list .n{color:var(--text3);}
+
+/* faq */
+.faq-item{background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);margin-bottom:10px;overflow:hidden;transition:border-color .2s;}
+.faq-item.open{border-color:var(--purple);}
+.faq-q{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px 20px;cursor:pointer;font-size:14px;font-weight:600;color:var(--text);}
+.faq-icon{font-size:20px;color:var(--purple);transition:transform .25s;}
+.faq-item.open .faq-icon{transform:rotate(45deg);}
+.faq-a{padding:0 20px 17px;font-size:13px;color:var(--text2);line-height:1.7;display:none;}
+.faq-item.open .faq-a{display:block;}
+
+/* footer */
+.footer{background:var(--bg2);border-top:1px solid var(--border);padding:3rem 5% 1.5rem;}
+.footer-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:3rem;margin-bottom:2rem;}
+.footer-logo{font-size:20px;font-weight:800;color:var(--text);margin-bottom:8px;}
+.footer-logo span{color:var(--purple);}
+.footer-tag{font-size:13px;color:var(--text2);margin-bottom:16px;}
+.socials{display:flex;gap:8px;}
+.social-a{font-size:13px;font-weight:600;padding:7px 14px;border-radius:8px;text-decoration:none;border:1px solid var(--border);color:var(--text2);transition:all .2s;}
+.social-a:hover{border-color:var(--purple);color:var(--purple);}
+.fl-title{font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px;}
+.fl-col{display:flex;flex-direction:column;gap:8px;}
+.fl-col a{font-size:13px;color:var(--text2);text-decoration:none;transition:color .2s;}
+.fl-col a:hover{color:var(--purple);}
+.footer-bottom{max-width:1100px;margin:0 auto;border-top:1px solid var(--border);padding-top:1.2rem;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text3);flex-wrap:wrap;gap:8px;}
+
+@media(max-width:900px){.hero{flex-direction:column;text-align:center;}.hero-btns,.hero-counters{justify-content:center;}.hero-card{display:none;}.footer-inner{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<script src="js/utils.js"></script>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="nav">
+  <a href="index.html" class="nav-logo">Arise<span>Labs</span></a>
+  <div class="nav-links">
+    <a href="#features" class="nav-link" data-uz="Imkoniyatlar" data-ru="Возможности">Imkoniyatlar</a>
+    <a href="#subjects" class="nav-link" data-uz="Fanlar" data-ru="Предметы">Fanlar</a>
+    <a href="#pricing" class="nav-link" data-uz="Narxlar" data-ru="Цены">Narxlar</a>
+    <a href="#faq" class="nav-link">FAQ</a>
+  </div>
+  <div class="nav-right">
+    <div class="lang-toggle">
+      <button class="lang-btn active" data-lang="uz" onclick="setLang('uz')">UZ</button>
+      <button class="lang-btn" data-lang="ru" onclick="setLang('ru')">RU</button>
+    </div>
+    <button class="theme-btn" onclick="toggleTheme()"><span class="theme-icon">☀</span></button>
+    <a href="pages/login.html" class="btn btn-ghost btn-sm" data-uz="Kirish" data-ru="Войти">Kirish</a>
+    <a href="pages/login.html" class="btn btn-primary btn-sm" data-uz="Boshlash →" data-ru="Начать →">Boshlash →</a>
+  </div>
+  <button class="burger" onclick="document.getElementById('mobileNav').classList.toggle('open')">☰</button>
+</nav>
+<div class="mobile-nav" id="mobileNav">
+  <a href="#features" onclick="document.getElementById('mobileNav').classList.remove('open')" data-uz="Imkoniyatlar" data-ru="Возможности">Imkoniyatlar</a>
+  <a href="#subjects" onclick="document.getElementById('mobileNav').classList.remove('open')" data-uz="Fanlar" data-ru="Предметы">Fanlar</a>
+  <a href="#pricing" onclick="document.getElementById('mobileNav').classList.remove('open')" data-uz="Narxlar" data-ru="Цены">Narxlar</a>
+  <a href="pages/login.html" class="btn btn-primary" data-uz="Boshlash →" data-ru="Начать →">Boshlash →</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <canvas id="heroCanvas"></canvas>
+  <div class="hero-glow g1"></div>
+  <div class="hero-glow g2"></div>
+  <div class="hero-content">
+    <div class="hero-badge">✦ <span data-uz="Yangi: v2.0 — 3 fan, 1800+ savol" data-ru="Новое: v2.0 — 3 предмета, 1800+ вопросов">Yangi: v2.0 — 3 fan, 1800+ savol</span></div>
+    <h1 class="hero-h1"><em data-uz="DTM ga" data-ru="К ЕНТ">DTM ga</em><br><span data-uz="ishonchli tayyorlaning" data-ru="готовьтесь уверенно">ishonchli tayyorlaning</span></h1>
+    <p class="hero-sub" data-uz="Matematika, Ingliz tili va Tarix bo'yicha 1800+ real DTM savollari, AI yordamchi va batafsil statistika bilan." data-ru="1800+ реальных вопросов ЕНТ по математике, английскому и истории — с ИИ-ассистентом и детальной статистикой.">Matematika, Ingliz tili va Tarix bo'yicha 1800+ real DTM savollari, AI yordamchi va batafsil statistika bilan.</p>
+    <div class="hero-btns">
+      <a href="pages/login.html" class="btn btn-primary btn-xl" data-uz="Bepul boshlash →" data-ru="Начать бесплатно →">Bepul boshlash →</a>
+      <a href="#subjects" class="btn btn-outline btn-xl" data-uz="Fanlarni ko'rish" data-ru="Смотреть предметы">Fanlarni ko'rish</a>
+    </div>
+    <div class="hero-counters">
+      <div><div class="hc-n">1800+</div><div class="hc-l" data-uz="Real savol" data-ru="Реальных вопросов">Real savol</div></div>
+      <div><div class="hc-n">60</div><div class="hc-l" data-uz="Modul" data-ru="Модулей">Modul</div></div>
+      <div><div class="hc-n">3</div><div class="hc-l" data-uz="Fan" data-ru="Предмета">Fan</div></div>
+      <div><div class="hc-n">AI</div><div class="hc-l" data-uz="Yordamchi" data-ru="Ассистент">Yordamchi</div></div>
+    </div>
+  </div>
+  <div class="hero-card">
+    <div class="preview-card">
+      <div class="pc-head">
+        <span class="pc-dot r"></span><span class="pc-dot y"></span><span class="pc-dot g"></span>
+        <span class="pc-ttl">Module 1: Present Tenses</span>
+        <span class="pc-timer">28:14</span>
+      </div>
+      <div style="font-size:10px;color:var(--text3);margin-bottom:8px;font-family:var(--mono)">Savol 7 / 30</div>
+      <div class="pc-q">She ___ to school every day.</div>
+      <div class="pc-opts">
+        <div class="pc-opt">A. go</div>
+        <div class="pc-opt pc-sel">B. goes ✓</div>
+        <div class="pc-opt">C. going</div>
+        <div class="pc-opt">D. gone</div>
+      </div>
+      <div class="pc-bar"><div class="pc-bar-fill" style="width:23%"></div></div>
+      <div class="pc-foot">
+        <span class="pc-score">6 ta to'g'ri</span>
+        <button style="background:var(--purple);color:#fff;border:none;border-radius:7px;padding:6px 13px;font-size:12px;font-weight:700;cursor:pointer">Keyingi →</button>
+      </div>
+    </div>
+    <div class="float-tag ft1">📐 Matematika ham bor!</div>
+    <div class="float-tag ft2">🤖 AI yordamchi</div>
+    <div class="float-tag ft3">📜 Tarix modullari</div>
+    <div class="float-tag ft4">⏱ 30 daqiqa</div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section" id="features" style="background:var(--bg2);">
+  <div class="container">
+    <div class="reveal"><span class="section-badge" data-uz="Nima uchun biz?" data-ru="Почему мы?">Nima uchun biz?</span>
+    <h2 class="section-title" data-uz="Barcha kerakli <em>vositalar</em>" data-ru="Все необходимые <em>инструменты</em>">Barcha kerakli <em>vositalar</em></h2></div>
+    <div class="features-grid">
+      <div class="feat-card reveal"><div class="feat-icon">📝</div><h3 data-uz="Real DTM Format" data-ru="Реальный формат ЕНТ">Real DTM Format</h3><p data-uz="30 savol, 30 daqiqa — haqiqiy imtihon sharoitida mashq qiling." data-ru="30 вопросов, 30 минут — практика в условиях реального экзамена.">30 savol, 30 daqiqa — haqiqiy imtihon sharoitida mashq qiling.</p></div>
+      <div class="feat-card reveal"><div class="feat-icon">🤖</div><h3 data-uz="AI Yordamchi" data-ru="ИИ Ассистент">AI Yordamchi</h3><p data-uz="Istalgan savolingizga sun'iy intellekt darhol javob beradi." data-ru="ИИ мгновенно отвечает на любой ваш вопрос.">Istalgan savolingizga sun'iy intellekt darhol javob beradi.</p></div>
+      <div class="feat-card reveal"><div class="feat-icon">📊</div><h3 data-uz="Batafsil Statistika" data-ru="Детальная Статистика">Batafsil Statistika</h3><p data-uz="Kuchli va zaif tomonlaringizni aniqlang va maqsadli mashq qiling." data-ru="Определите сильные и слабые стороны и тренируйтесь целенаправленно.">Kuchli va zaif tomonlaringizni aniqlang va maqsadli mashq qiling.</p></div>
+      <div class="feat-card reveal"><div class="feat-icon">🧮</div><h3 data-uz="3 Fan" data-ru="3 Предмета">3 Fan</h3><p data-uz="Matematika, Ingliz tili va Tarix — DTM uchun eng muhim fanlar." data-ru="Математика, Английский язык и История — важнейшие предметы для ЕНТ.">Matematika, Ingliz tili va Tarix — DTM uchun eng muhim fanlar.</p></div>
+      <div class="feat-card reveal"><div class="feat-icon">⏱</div><h3 data-uz="Real Taymer" data-ru="Реальный Таймер">Real Taymer</h3><p data-uz="Imtihon sharoitida vaqt boshqaruvini o'rganing." data-ru="Научитесь управлять временем в условиях экзамена.">Imtihon sharoitida vaqt boshqaruvini o'rganing.</p></div>
+      <div class="feat-card reveal"><div class="feat-icon">🎵</div><h3 data-uz="Musiqa rejimi" data-ru="Музыкальный режим">Musiqa rejimi</h3><p data-uz="Lo-fi ambient musiqa bilan konsentratsiyangizni oshiring." data-ru="Повышайте концентрацию с lo-fi ambient музыкой.">Lo-fi ambient musiqa bilan konsentratsiyangizni oshiring.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SUBJECTS -->
+<section class="section" id="subjects">
+  <div class="container">
+    <div class="reveal"><span class="section-badge" data-uz="Fanlar" data-ru="Предметы">Fanlar</span>
+    <h2 class="section-title" data-uz="3 fan, <em>60 ta modul</em>" data-ru="3 предмета, <em>60 модулей</em>">3 fan, <em>60 ta modul</em></h2>
+    <p class="section-sub" data-uz="Har bir fandan 20 ta modul va 600+ savol. DTM dasturiga to'liq mos." data-ru="По 20 модулей и 600+ вопросов по каждому предмету. Полное соответствие программе ЕНТ.">Har bir fandan 20 ta modul va 600+ savol. DTM dasturiga to'liq mos.</p></div>
+    <div class="subjects-grid">
+      <a href="pages/login.html" class="subj-card english reveal">
+        <div class="subj-icon">🇬🇧</div>
+        <div class="subj-title" data-uz="Ingliz tili" data-ru="Английский язык">Ingliz tili</div>
+        <div class="subj-desc" data-uz="Grammar, Vocabulary va Reading — DTM ingliz tili bo'yicha to'liq tayyorgarlik." data-ru="Grammar, Vocabulary и Reading — полная подготовка к ЕНТ по английскому языку.">Grammar, Vocabulary va Reading — DTM ingliz tili bo'yicha to'liq tayyorgarlik.</div>
+        <div class="subj-tags"><span class="subj-tag">Tenses</span><span class="subj-tag">Modal Verbs</span><span class="subj-tag">Vocabulary</span><span class="subj-tag">Reading</span><span class="subj-tag">+16 modul</span></div>
+      </a>
+      <a href="pages/login.html" class="subj-card math reveal">
+        <div class="subj-icon">📐</div>
+        <div class="subj-title" data-uz="Matematika" data-ru="Математика">Matematika</div>
+        <div class="subj-desc" data-uz="Natural sonlardan trigonometriyagacha — DTM matematika dasturining barcha mavzulari." data-ru="От натуральных чисел до тригонометрии — все темы математики ЕНТ.">Natural sonlardan trigonometriyagacha — DTM matematika dasturining barcha mavzulari.</div>
+        <div class="subj-tags"><span class="subj-tag">Tenglamalar</span><span class="subj-tag">Geometriya</span><span class="subj-tag">Trigonometriya</span><span class="subj-tag">Funksiyalar</span><span class="subj-tag">+16 modul</span></div>
+      </a>
+      <a href="pages/login.html" class="subj-card history reveal">
+        <div class="subj-icon">📜</div>
+        <div class="subj-title" data-uz="Tarix" data-ru="История">Tarix</div>
+        <div class="subj-desc" data-uz="Qadimgi dunyodan mustaqillik davrigacha — O'zbekiston va jahon tarixi." data-ru="От древнего мира до независимости — история Узбекистана и мира.">Qadimgi dunyodan mustaqillik davrigacha — O'zbekiston va jahon tarixi.</div>
+        <div class="subj-tags"><span class="subj-tag">O'zbekiston</span><span class="subj-tag">Temuriylar</span><span class="subj-tag">Jahon tarixi</span><span class="subj-tag">Zamonaviy</span><span class="subj-tag">+16 modul</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section" id="pricing" style="background:var(--bg2);">
+  <div class="container">
+    <div class="reveal" style="text-align:center"><span class="section-badge" data-uz="Narxlar" data-ru="Цены">Narxlar</span>
+    <h2 class="section-title" data-uz="Qulay <em>narxlar</em>" data-ru="Доступные <em>цены</em>">Qulay <em>narxlar</em></h2></div>
+    <div class="pricing-grid reveal">
+      <!-- FREE -->
+      <div class="price-card">
+        <div class="pc-name" data-uz="Bepul" data-ru="Бесплатно">Bepul</div>
+        <div class="pc-price">0 <span>UZS/oy</span></div>
+        <div class="pc-desc" data-uz="Sinab ko'rish uchun" data-ru="Для ознакомления">Sinab ko'rish uchun</div>
+        <ul class="pc-list">
+          <li><span class="y">✓</span> <span data-uz="Har fandan 2 ta modul" data-ru="2 модуля по каждому предмету">Har fandan 2 ta modul</span></li>
+          <li><span class="y">✓</span> <span data-uz="Natijalarni ko'rish" data-ru="Просмотр результатов">Natijalarni ko'rish</span></li>
+          <li><span class="n">✗</span> <span style="color:var(--text3)" data-uz="AI yordamchi" data-ru="ИИ ассистент">AI yordamchi</span></li>
+          <li><span class="n">✗</span> <span style="color:var(--text3)" data-uz="60 ta modul" data-ru="60 модулей">60 ta modul</span></li>
+        </ul>
+        <a href="pages/register.html" class="btn btn-ghost btn-full" data-uz="Bepul boshlash" data-ru="Начать бесплатно">Bepul boshlash</a>
+      </div>
+      <!-- PRO -->
+      <div class="price-card price-pro">
+        <div class="pc-badge rec" data-uz="Eng mashhur" data-ru="Популярный">Eng mashhur</div>
+        <div class="pc-name">Pro</div>
+        <div class="pc-price">36,000 <span>UZS/oy</span></div>
+        <div class="pc-desc" data-uz="DTM ga jiddiy tayyorlanuvchilar uchun" data-ru="Для серьёзной подготовки к ЕНТ">DTM ga jiddiy tayyorlanuvchilar uchun</div>
+        <ul class="pc-list">
+          <li><span class="y">✓</span> <span data-uz="60 ta modul (1800+ savol)" data-ru="60 модулей (1800+ вопросов)">60 ta modul (1800+ savol)</span></li>
+          <li><span class="y">✓</span> <span data-uz="AI yordamchi bot" data-ru="ИИ ассистент">AI yordamchi bot</span></li>
+          <li><span class="y">✓</span> <span data-uz="Batafsil statistika" data-ru="Детальная статистика">Batafsil statistika</span></li>
+          <li><span class="y">✓</span> <span data-uz="Izohli javoblar" data-ru="Ответы с пояснениями">Izohli javoblar</span></li>
+          <li><span class="n">✗</span> <span style="color:var(--text3)" data-uz="Offline rejim" data-ru="Офлайн режим">Offline rejim</span></li>
+        </ul>
+        <a href="pages/payment.html?plan=pro" class="btn btn-primary btn-full">Pro olish →</a>
+      </div>
+      <!-- PREMIUM -->
+      <div class="price-card price-premium">
+        <div class="pc-badge top" data-uz="Eng to'liq" data-ru="Максимальный">Eng to'liq</div>
+        <div class="pc-name">Premium</div>
+        <div class="pc-price" style="color:#f59e0b">76,000 <span>UZS/oy</span></div>
+        <div class="pc-desc" data-uz="Maksimal natija xohlaydiganlar uchun" data-ru="Для тех, кто хочет максимального результата">Maksimal natija xohlaydiganlar uchun</div>
+        <ul class="pc-list">
+          <li><span class="y">✓</span> <span data-uz="Pro ning hammasi" data-ru="Всё из Pro">Pro ning hammasi</span></li>
+          <li><span class="y">✓</span> <span data-uz="Offline rejim" data-ru="Офлайн режим">Offline rejim</span></li>
+          <li><span class="y">✓</span> <span data-uz="Shaxsiy o'qish rejasi" data-ru="Личный план обучения">Shaxsiy o'qish rejasi</span></li>
+          <li><span class="y">✓</span> <span data-uz="Mock imtihon sertifikati" data-ru="Сертификат mock-экзамена">Mock imtihon sertifikati</span></li>
+          <li><span class="y">✓</span> <span data-uz="Ustuvor qo'llab-quvvatlash" data-ru="Приоритетная поддержка">Ustuvor qo'llab-quvvatlash</span></li>
+        </ul>
+        <a href="pages/payment.html?plan=premium" class="btn btn-full" style="background:#f59e0b;color:#000;font-weight:800;border-radius:12px;padding:11px 22px;text-decoration:none;display:flex;align-items:center;justify-content:center;">Premium olish →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="container">
+    <div class="reveal" style="text-align:center"><span class="section-badge">FAQ</span>
+    <h2 class="section-title" data-uz="Ko'p so'raladigan <em>savollar</em>" data-ru="Часто задаваемые <em>вопросы</em>">Ko'p so'raladigan <em>savollar</em></h2></div>
+    <div style="max-width:700px;margin:0 auto" class="reveal">
+      <div class="faq-item" onclick="this.classList.toggle('open')"><div class="faq-q"><span data-uz="Bepul obunada nima bor?" data-ru="Что в бесплатной подписке?">Bepul obunada nima bor?</span><span class="faq-icon">+</span></div><div class="faq-a" data-uz="Har bir fandan (Matematika, Ingliz tili, Tarix) 2 tadan modul, jami 6 ta modul va 180 savol. AI yordamchi yo'q." data-ru="По 2 модуля каждого предмета (Математика, Английский, История) — 6 модулей и 180 вопросов. ИИ-ассистент недоступен.">Har bir fandan 2 tadan modul, jami 6 ta modul va 180 savol. AI yordamchi yo'q.</div></div>
+      <div class="faq-item" onclick="this.classList.toggle('open')"><div class="faq-q"><span data-uz="Pro va Premium farqi nima?" data-ru="В чём разница Pro и Premium?">Pro va Premium farqi nima?</span><span class="faq-icon">+</span></div><div class="faq-a" data-uz="Pro: 60 modul, AI, statistika — 36,000 UZS/oy. Premium: Pro + offline rejim, shaxsiy reja, sertifikat, ustuvor yordam — 76,000 UZS/oy." data-ru="Pro: 60 модулей, ИИ, статистика — 36 000 UZS/мес. Premium: Pro + офлайн, личный план, сертификат, приоритетная поддержка — 76 000 UZS/мес.">Pro: 60 modul, AI, statistika — 36,000 UZS/oy. Premium: Pro + offline, shaxsiy reja, sertifikat — 76,000 UZS/oy.</div></div>
+      <div class="faq-item" onclick="this.classList.toggle('open')"><div class="faq-q"><span data-uz="To'lovdan keyin qachon kirish olaman?" data-ru="Когда получу доступ после оплаты?">To'lovdan keyin qachon kirish olaman?</span><span class="faq-icon">+</span></div><div class="faq-a" data-uz="Telegram ga chek skrinshotini yuborganingizdan so'ng 10 daqiqa ichida login va parol yuboriladi (ish soatlari: 9:00-22:00)." data-ru="После отправки скриншота в Telegram логин и пароль придут за 10 минут (рабочие часы: 9:00-22:00).">Telegram ga chek skrinshotini yuborganingizdan so'ng 10 daqiqa ichida login va parol yuboriladi.</div></div>
+      <div class="faq-item" onclick="this.classList.toggle('open')"><div class="faq-q"><span data-uz="Savollar DTM formatidami?" data-ru="Вопросы в формате ЕНТ?">Savollar DTM formatidami?</span><span class="faq-icon">+</span></div><div class="faq-a" data-uz="Ha, barcha savollar DTM dasturiga mos. 30 savol, 30 daqiqa — haqiqiy imtihon sharoitida mashq." data-ru="Да, все вопросы соответствуют программе ЕНТ. 30 вопросов, 30 минут — практика в реальных условиях.">Ha, barcha savollar DTM dasturiga mos. 30 savol, 30 daqiqa.</div></div>
+      <div class="faq-item" onclick="this.classList.toggle('open')"><div class="faq-q"><span data-uz="Qaysi qurilmalarda ishlaydi?" data-ru="На каких устройствах работает?">Qaysi qurilmalarda ishlaydi?</span><span class="faq-icon">+</span></div><div class="faq-a" data-uz="Telefon, planshet va kompyuterda to'liq ishlaydi. Internet bor bo'lgan har qanday qurilmada." data-ru="Полностью работает на телефоне, планшете и компьютере — с любого устройства с интернетом.">Telefon, planshet va kompyuterda to'liq ishlaydi.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section" style="background:var(--bg2);text-align:center;">
+  <div class="container reveal">
+    <h2 class="section-title" data-uz="Bugun boshlang — <em>DTM kutmoqda!</em>" data-ru="Начните сегодня — <em>ЕНТ ждёт!</em>">Bugun boshlang — <em>DTM kutmoqda!</em></h2>
+    <p class="section-sub" data-uz="Har kuni 30 daqiqa mashq — imtihon kuni ishonch." data-ru="30 минут в день — уверенность на экзамене.">Har kuni 30 daqiqa mashq — imtihon kuni ishonch.</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+      <a href="pages/register.html" class="btn btn-primary btn-xl" data-uz="Bepul boshlash →" data-ru="Начать бесплатно →">Bepul boshlash →</a>
+      <a href="pages/payment.html" class="btn btn-outline btn-xl" data-uz="Pro olish" data-ru="Получить Pro">Pro olish</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">Arise<span>Labs</span></div>
+      <div class="footer-tag" data-uz="DTM Tayyorgarlik Platformasi — Math, Ingliz, Tarix" data-ru="Платформа подготовки к ЕНТ — Матем., Англ., История">DTM Tayyorgarlik Platformasi — Math, Ingliz, Tarix</div>
+      <div class="socials">
+        <a href="https://t.me/arisefxc" target="_blank" class="social-a">✈ Telegram</a>
+        <a href="https://instagram.com/ariselabs_uz" target="_blank" class="social-a">◎ Instagram</a>
+      </div>
+    </div>
+    <div>
+      <div class="fl-title" data-uz="Platforma" data-ru="Платформа">Platforma</div>
+      <div class="fl-col">
+        <a href="pages/login.html" data-uz="Kirish" data-ru="Войти">Kirish</a>
+        <a href="pages/register.html" data-uz="Ro'yxatdan o'tish" data-ru="Регистрация">Ro'yxatdan o'tish</a>
+        <a href="pages/payment.html" data-uz="To'lov" data-ru="Оплата">To'lov</a>
+        <a href="#pricing" data-uz="Narxlar" data-ru="Цены">Narxlar</a>
+      </div>
+    </div>
+    <div>
+      <div class="fl-title" data-uz="Yordam" data-ru="Помощь">Yordam</div>
+      <div class="fl-col">
+        <a href="#faq">FAQ</a>
+        <a href="https://t.me/arisefxc" target="_blank">Telegram</a>
+        <a href="https://instagram.com/ariselabs_uz" target="_blank">Instagram</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 AriseLabs — DTM Tayyorgarlik Platformasi</span>
+    <span data-uz="Barcha huquqlar himoyalangan" data-ru="Все права защищены">Barcha huquqlar himoyalangan</span>
+  </div>
+</footer>
+
+<!-- MUSIC -->
+<div class="music-bar">
+  <button class="music-toggle" onclick="toggleMusic()"><span id="musicIcon">♪</span></button>
+  <div class="music-info"><div class="music-name">AriseLabs Music</div><div class="music-artist">Lo-fi Study Beats</div></div>
+  <div class="music-waves" id="musicBars"><span></span><span></span><span></span><span></span></div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+// Canvas animation
+(function(){
+  const cv=document.getElementById('heroCanvas');
+  if(!cv) return;
+  const ctx=cv.getContext('2d');
+  let W,H,stars=[],nodes=[],parts=[];
+  function resize(){
+    W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight;
+    stars=[];nodes=[];parts=[];
+    for(let i=0;i<120;i++) stars.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.2+.2,a:Math.random(),b:(Math.random()-.5)*.01});
+    for(let i=0;i<18;i++) nodes.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.2,vy:(Math.random()-.5)*.2});
+    for(let i=0;i<28;i++) parts.push({x:Math.random()*W,y:Math.random()*H,vy:-(Math.random()*.4+.1),a:Math.random()*.5+.2,s:Math.random()*1.5+.4,h:Math.random()>.5?270:210});
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    const dark=document.documentElement.getAttribute('data-theme')!=='light';
+    stars.forEach(s=>{s.a+=s.b;if(s.a>.9||s.a<.1)s.b*=-1;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle=dark?`rgba(210,190,255,${s.a})`:`rgba(100,60,200,${s.a*.4})`;ctx.fill();});
+    nodes.forEach(n=>{n.x+=n.vx;n.y+=n.vy;if(n.x<0||n.x>W)n.vx*=-1;if(n.y<0||n.y>H)n.vy*=-1;ctx.beginPath();ctx.arc(n.x,n.y,2,0,Math.PI*2);ctx.fillStyle='rgba(124,92,255,.5)';ctx.fill();});
+    for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){const dx=nodes[i].x-nodes[j].x,dy=nodes[i].y-nodes[j].y,d=Math.hypot(dx,dy);if(d<180){ctx.beginPath();ctx.moveTo(nodes[i].x,nodes[i].y);ctx.lineTo(nodes[j].x,nodes[j].y);ctx.strokeStyle=`rgba(124,92,255,${.1*(1-d/180)})`;ctx.lineWidth=.5;ctx.stroke();}}
+    parts.forEach(p=>{p.y+=p.vy;p.a-=.003;if(p.a<=0){p.y=H+5;p.x=Math.random()*W;p.a=.5;}ctx.beginPath();ctx.arc(p.x,p.y,p.s,0,Math.PI*2);ctx.fillStyle=`hsla(${p.h},80%,75%,${p.a})`;ctx.fill();});
+    requestAnimationFrame(draw);
+  }
+  window.addEventListener('load',()=>{resize();draw();});
+  window.addEventListener('resize',resize);
+  setTimeout(()=>{if(!W){resize();draw();}},200);
+})();
+// Scroll reveal
+const ro=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:'smooth'});document.getElementById('mobileNav')?.classList.remove('open');}));
+</script>
+</body>
+</html>

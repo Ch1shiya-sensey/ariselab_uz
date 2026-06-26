@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test — AriseLabs</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/main.css"><link rel="stylesheet" href="../css/pages.css">
+</head>
+<body class="page-body">
+<script src="../js/utils.js"></script>
+<!-- TOPBAR -->
+<div class="test-topbar">
+  <a href="dashboard.html" class="test-back" onclick="return confirmLeave()">← Chiqish</a>
+  <div class="test-name" id="testTitle">Test</div>
+  <div class="timer-wrap">⏱ <span class="timer" id="timer">30:00</span></div>
+</div>
+<div class="test-prog"><div class="test-prog-fill" id="progFill" style="width:0%"></div></div>
+
+<div class="test-layout">
+  <!-- QUESTION -->
+  <div class="q-panel">
+    <div class="q-meta">
+      <span class="q-num" id="qNum">1 / 30</span>
+      <span class="q-badge grammar" id="qBadge">grammar</span>
+    </div>
+    <p class="q-text" id="qText">Yuklanmoqda...</p>
+    <div class="q-opts" id="qOpts"></div>
+    <div class="q-explanation" id="qExp"></div>
+    <div class="q-nav">
+      <button class="btn btn-ghost btn-sm" id="prevBtn" onclick="if(current>0)showQ(current-1)" disabled>← Oldingi</button>
+      <button class="btn btn-primary btn-sm" id="nextBtn">Keyingi →</button>
+    </div>
+  </div>
+  <!-- GRID -->
+  <div class="grid-panel">
+    <div class="gp-title" data-uz="SAVOLLAR" data-ru="ВОПРОСЫ">SAVOLLAR</div>
+    <div class="q-grid" id="qGrid"></div>
+    <button class="btn btn-primary btn-full" onclick="confirmSubmit()" style="font-size:13px;padding:10px" data-uz="Yakunlash ✓" data-ru="Завершить ✓">Yakunlash ✓</button>
+  </div>
+</div>
+
+<!-- CONFIRM MODAL -->
+<div class="modal-bg" id="confirmModal">
+  <div class="modal-box" style="text-align:center">
+    <div style="font-size:3rem;margin-bottom:12px">🤔</div>
+    <h3 style="margin-bottom:8px" data-uz="Testni yakunlashni xohlaysizmi?" data-ru="Хотите завершить тест?">Testni yakunlashni xohlaysizmi?</h3>
+    <p id="unansMsg" style="color:var(--text2);font-size:14px;margin-bottom:20px"></p>
+    <div style="display:flex;gap:10px">
+      <button class="btn btn-ghost btn-full" onclick="closeConfirm()" data-uz="Davom etish" data-ru="Продолжить">Davom etish</button>
+      <button class="btn btn-primary btn-full" onclick="submitTest()" data-uz="Yakunlash ✓" data-ru="Завершить ✓">Yakunlash ✓</button>
+    </div>
+  </div>
+</div>
+
+<!-- RESULT MODAL -->
+<div class="modal-bg" id="resultModal">
+  <div class="modal-box">
+    <div class="rm-inner">
+      <div class="rm-circle" id="rmCircle">
+        <div class="rm-score" id="rmScore">0</div>
+        <div class="rm-of" id="rmOf">/30</div>
+      </div>
+      <h3 id="rmTitle" style="margin-bottom:6px">Natija</h3>
+      <p id="rmMsg" style="color:var(--text2);font-size:14px;margin-bottom:16px"></p>
+      <div class="rm-stats">
+        <div class="rm-stat"><div class="rs-n" id="rmCorrect" style="color:var(--green)">0</div><div class="rs-l" data-uz="To'g'ri" data-ru="Верно">To'g'ri</div></div>
+        <div class="rm-stat"><div class="rs-n" id="rmWrong" style="color:var(--red)">0</div><div class="rs-l" data-uz="Noto'g'ri" data-ru="Неверно">Noto'g'ri</div></div>
+        <div class="rm-stat"><div class="rs-n" id="rmSkipped" style="color:var(--yellow)">0</div><div class="rs-l" data-uz="O'tkazilgan" data-ru="Пропущено">O'tkazilgan</div></div>
+        <div class="rm-stat"><div class="rs-n" id="rmPercent" style="color:var(--purple)">0%</div><div class="rs-l">%</div></div>
+      </div>
+      <div class="rm-btns">
+        <button class="btn btn-ghost btn-full" onclick="reviewAnswers()" data-uz="Javoblarni ko'rish" data-ru="Просмотр ответов">Javoblarni ko'rish</button>
+        <button class="btn btn-primary btn-full" onclick="location.href='dashboard.html'" data-uz="Dashboard →" data-ru="Главная →">Dashboard →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="music-bar"><button class="music-toggle" onclick="toggleMusic()"><span id="musicIcon">♪</span></button><div class="music-info"><div class="music-name">Focus Mode</div></div><div class="music-waves" id="musicBars"><span></span><span></span><span></span><span></span></div></div>
+<div id="toast" class="toast"></div>
+<script src="../js/questions.js"></script>
+<script src="../js/test.js"></script>
+<script>function confirmLeave(){return confirm('Testdan chiqmoqchimisiz? Natijalar saqlanmaydi.');}</script>
+</body></html>

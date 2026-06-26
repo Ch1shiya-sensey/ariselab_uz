@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modullar — AriseLabs</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/main.css">
+<link rel="stylesheet" href="../css/dashboard.css">
+<style>
+.subject-badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:5px 12px;border-radius:20px;margin-bottom:8px;font-family:var(--mono)}
+.subject-badge.english{background:var(--purpleD);color:var(--purple);border:1px solid rgba(124,92,255,0.3)}
+.subject-badge.math{background:rgba(34,197,94,0.1);color:var(--green);border:1px solid rgba(34,197,94,0.3)}
+.sb-switch{background:none;border:1px solid var(--border);color:var(--text3);border-radius:8px;padding:5px 10px;font-size:11px;cursor:pointer;font-family:var(--font);transition:all .2s;display:block;width:100%;margin-top:6px}
+.sb-switch:hover{border-color:var(--purple);color:var(--purple)}
+.topic-section{margin-bottom:32px}
+.topic-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.topic-icon{font-size:28px}
+.topic-name{font-size:20px;font-weight:800}
+.topic-count{font-size:13px;color:var(--text3);font-family:var(--mono)}
+.modules-big-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.mbg-card{background:var(--card);border:1.5px solid var(--border);border-radius:16px;padding:18px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden}
+.mbg-card::after{content:'';position:absolute;left:0;top:0;bottom:0;width:3px}
+.mbg-card.grammar::after{background:var(--purple)}
+.mbg-card.vocabulary::after{background:var(--green)}
+.mbg-card.reading::after{background:var(--yellow)}
+.mbg-card.mixed::after{background:#60a5fa}
+.mbg-card.algebra::after{background:var(--green)}
+.mbg-card.geometry::after{background:#f59e0b}
+.mbg-card.trigonometry::after{background:#60a5fa}
+.mbg-card.calculus::after{background:#f472b6}
+.mbg-card:hover{border-color:var(--border-h);transform:translateY(-3px);box-shadow:var(--shadow)}
+.mbg-card.locked{opacity:.55;cursor:default}
+.mbg-card.locked:hover{transform:none;box-shadow:none;border-color:var(--border)}
+.mbg-num{font-family:var(--mono);font-size:11px;color:var(--text3);margin-bottom:8px}
+.mbg-title{font-size:15px;font-weight:700;margin-bottom:4px}
+.mbg-subtopics{font-size:12px;color:var(--text3);margin-bottom:12px;line-height:1.5}
+.mbg-meta{display:flex;justify-content:space-between;align-items:center}
+.mbg-q{font-size:12px;color:var(--text2)}
+.mbg-btn{font-size:13px;font-weight:700;color:var(--purple)}
+</style>
+</head>
+<body class="page-body">
+<script src="../js/theme.js"></script>
+
+<div class="dash-wrap">
+<aside class="sidebar" id="sidebar">
+  <a href="dashboard.html" class="sb-logo">Arise<span>Labs</span></a>
+  <nav class="sb-nav">
+    <a href="dashboard.html" class="sb-link"><span class="sb-icon">🏠</span>Dashboard</a>
+    <a href="tests.html"     class="sb-link"><span class="sb-icon">📝</span>Mock Testlar</a>
+    <a href="modules.html"   class="sb-link active"><span class="sb-icon">📚</span>Modullar</a>
+    <a href="results.html"   class="sb-link"><span class="sb-icon">📊</span>Natijalar</a>
+    <a href="subjects.html"  class="sb-link"><span class="sb-icon">🎓</span>Fanlar</a>
+    <a href="profile.html"   class="sb-link"><span class="sb-icon">👤</span>Profil</a>
+  </nav>
+  <div class="sb-bottom">
+    <div style="padding:0 0 6px">
+      <div id="subjectBadge" class="subject-badge english">🇬🇧 Ingliz tili</div>
+      <button class="sb-switch" onclick="changeSubject()">⇄ Fan o'zgartirish</button>
+    </div>
+    <div class="sb-plan-chip"><span class="sb-plan-badge planBadge">FREE</span><span class="sb-plan-info userName">—</span></div>
+    <button class="sb-logout" onclick="logout()">← Chiqish</button>
+  </div>
+</aside>
+
+<div class="dash-main">
+  <div class="topbar">
+    <div class="topbar-left">
+      <button class="burger-sb" onclick="toggleSidebar()">☰</button>
+      <div class="topbar-title" data-uz="Modullar" data-ru="Модули">Modullar</div>
+    </div>
+    <div class="topbar-right">
+      <div class="lang-toggle">
+        <button class="lang-btn active" id="langUZ" onclick="setLang('uz')">UZ</button>
+        <button class="lang-btn" id="langRU" onclick="setLang('ru')">RU</button>
+      </div>
+      <button class="theme-toggle" onclick="toggleTheme()"><span id="themeIcon">☀</span></button>
+      <div class="topbar-user"><span class="userName">—</span><div class="user-av userInitial">U</div></div>
+    </div>
+  </div>
+
+  <div class="dash-content">
+    <div class="dc-inner" id="modulesContainer"></div>
+  </div>
+</div>
+</div>
+
+<div class="ai-chat-fab"><button class="ai-fab-btn" onclick="toggleChat()">🤖</button></div>
+<div class="ai-chat-box" id="aiChatBox">
+  <div class="ai-chat-header"><span class="ai-dot"></span><span>AI Yordamchi</span><button onclick="toggleChat()">✕</button></div>
+  <div class="ai-messages" id="chatMessages"><div class="ai-msg bot">Savol bering! 🎓</div></div>
+  <div class="ai-chat-input"><input type="text" id="chatInput" placeholder="Savol bering..."><button onclick="sendChatMsg()">→</button></div>
+</div>
+
+<script src="../js/lang.js"></script>
+<script src="../js/dashboard.js"></script>
+<script>
+const ENGLISH_MODS = [
+  {n:1,tag:'grammar',title:'Present Tenses',plan:'free',sub:'Present Simple · Continuous · Perfect · Perfect Continuous'},
+  {n:2,tag:'grammar',title:'Past Tenses',plan:'free',sub:'Past Simple · Continuous · Perfect · Perfect Continuous'},
+  {n:3,tag:'grammar',title:'Future Tenses',plan:'pro',sub:'Will · Going to · Future Continuous · Future Perfect'},
+  {n:4,tag:'grammar',title:'Modal Verbs',plan:'pro',sub:'Can · Must · Should · May · Might · Could'},
+  {n:5,tag:'grammar',title:'Conditionals',plan:'pro',sub:'Zero · First · Second · Third · Mixed Conditionals'},
+  {n:6,tag:'grammar',title:'Passive Voice',plan:'pro',sub:'All tenses passive · Modal passives'},
+  {n:7,tag:'grammar',title:'Relative Clauses',plan:'pro',sub:'Who · Which · That · Whose · Where · When'},
+  {n:8,tag:'grammar',title:'Reported Speech',plan:'pro',sub:'Statements · Questions · Commands · Backshift'},
+  {n:9,tag:'grammar',title:'Articles',plan:'pro',sub:'A / An · The · Zero article · Rules'},
+  {n:10,tag:'grammar',title:'Prepositions',plan:'pro',sub:'Time · Place · Movement · Fixed prepositions'},
+  {n:11,tag:'vocabulary',title:'Synonyms & Antonyms',plan:'pro',sub:'Common DTM vocabulary pairs'},
+  {n:12,tag:'vocabulary',title:'Word Formation',plan:'pro',sub:'Prefixes · Suffixes · Conversion'},
+  {n:13,tag:'vocabulary',title:'Phrasal Verbs',plan:'pro',sub:'30 essential DTM phrasal verbs'},
+  {n:14,tag:'vocabulary',title:'Vocabulary DTM',plan:'pro',sub:'Collocations · Academic words · Common mistakes'},
+  {n:15,tag:'reading',title:'Reading: Main Idea',plan:'pro',sub:'Identify topic sentence · Main purpose'},
+  {n:16,tag:'reading',title:'Reading: Details',plan:'pro',sub:'Specific facts · Numbers · Dates'},
+  {n:17,tag:'reading',title:'Reading: Inference',plan:'pro',sub:'Implied meaning · What can be inferred'},
+  {n:18,tag:'mixed',title:'Mixed Mock Test 1',plan:'pro',sub:'Grammar + Vocabulary + Reading · DTM format'},
+  {n:19,tag:'mixed',title:'Mixed Mock Test 2',plan:'pro',sub:'Advanced level · All topics mixed'},
+  {n:20,tag:'mixed',title:'Mixed Mock Test 3',plan:'pro',sub:'Final preparation · DTM style'},
+];
+
+const MATH_MODS = [
+  {n:1,tag:'algebra',title:"Ko'rsatkichli ifodalar",plan:'free',sub:"Ko'rsatkichlar qoidalari · Darajalar · Ildizlar"},
+  {n:2,tag:'algebra',title:'Tenglamalar',plan:'free',sub:'Chiziqli · Kvadrat · Parametrli tenglamalar'},
+  {n:3,tag:'algebra',title:'Tengsizliklar',plan:'pro',sub:'Chiziqli · Kvadrat · Modulli tengsizliklar'},
+  {n:4,tag:'algebra',title:'Logarifmlar',plan:'pro',sub:'Logarifm qoidalari · Tenglamalar · Tengsizliklar'},
+  {n:5,tag:'algebra',title:'Progressiyalar',plan:'pro',sub:"Arifmetik · Geometrik progressiyalar · Formulalar"},
+  {n:6,tag:'algebra',title:'Funksiyalar',plan:'pro',sub:'Soha · Qiymat · Grafik · Kompozitsiya'},
+  {n:7,tag:'algebra',title:'Kombinatorika',plan:'pro',sub:"Permutatsiya · Kombinatsiya · Binomial koeffitsient"},
+  {n:8,tag:'algebra',title:'Ehtimollik nazariyasi',plan:'pro',sub:"Klassik ehtimollik · Qo'shish · Ko'paytirish qoidalari"},
+  {n:9,tag:'algebra',title:'Statistika',plan:'pro',sub:"O'rta · Mediana · Moda · Dispersiya"},
+  {n:10,tag:'algebra',title:'Kompleks sonlar',plan:'pro',sub:"Modul · Argument · Algebraik shakl"},
+  {n:11,tag:'geometry',title:"To'g'ri chiziq va tekislik",plan:'pro',sub:"Parallellik · Perpendikulyarlik · Burchaklar"},
+  {n:12,tag:'geometry',title:"Uchburchaklar",plan:'pro',sub:"Turlari · Belgilar · Sinuslar/Kosinuslar teoremasi"},
+  {n:13,tag:'geometry',title:"To'rtburchaklar",plan:'pro',sub:"Parallelogramm · To'g'ri to'rtburchak · Romb · Trapetsiya"},
+  {n:14,tag:'geometry',title:"Ko'pburchaklar va aylana",plan:'pro',sub:"Yoy · Vatar · Sektor · Yozilgan va o'ralgan burchaklar"},
+  {n:15,tag:'geometry',title:"Koordinatalar geometriyasi",plan:'pro',sub:"Nuqta · Kesma · To'g'ri chiziq tenglamasi"},
+  {n:16,tag:'geometry',title:"Vektorlar",plan:'pro',sub:"Qo'shish · Skalar ko'paytma · Burchak"},
+  {n:17,tag:'trigonometry',title:"Trigonometrik funksiyalar",plan:'pro',sub:"sin, cos, tan, cot · Qiymatlar jadvali"},
+  {n:18,tag:'trigonometry',title:"Trigonometrik tenglamalar",plan:'pro',sub:"Oddiy · Bir jinsli · Yordamchi burchak usuli"},
+  {n:19,tag:'trigonometry',title:"Trigonometrik tengsizliklar",plan:'pro',sub:"sin/cos/tan tengsizliklari · Yechish usullari"},
+  {n:20,tag:'trigonometry',title:"Trigonometrik formulalar",plan:'pro',sub:"Ikki burchak · Yarim burchak · Yig'indi-ayirma"},
+  {n:21,tag:'calculus',title:"Limitlar",plan:'pro',sub:"Limit ta'rifi · Hisoblash · Ajralmas holatlar"},
+  {n:22,tag:'calculus',title:"Hosilalar",plan:'pro',sub:"Ta'rif · Qoidalar · Murakkab funksiya hosila"},
+  {n:23,tag:'calculus',title:"Hosila tatbiqlari",plan:'pro',sub:"Ekstremal nuqtalar · Grafik tahliLi · Optimallashtirish"},
+  {n:24,tag:'calculus',title:"Integralar",plan:'pro',sub:"Aniqmas · Aniq integral · Hisoblash usullari"},
+  {n:25,tag:'calculus',title:"Integral tatbiqlari",plan:'pro',sub:"Yuza · Hajm · Fizik masalalar"},
+  {n:26,tag:'algebra',title:"Matritsalar",plan:'pro',sub:"Amallar · Determinant · Teskari matritsa"},
+  {n:27,tag:'geometry',title:"Stereometriya",plan:'pro',sub:"Prizma · Piramida · Silindr · Konus · Shar"},
+  {n:28,tag:'algebra',title:"Mock Test 1 — Algebra",plan:'pro',sub:"Algebra bo'yicha DTM formatidagi aralash test"},
+  {n:29,tag:'geometry',title:"Mock Test 2 — Geometriya",plan:'pro',sub:"Geometriya bo'yicha DTM formatidagi aralash test"},
+  {n:30,tag:'trigonometry',title:"Mock Test 3 — Aralash",plan:'pro',sub:"Barcha mavzular bo'yicha DTM formatidagi test"},
+];
+
+const ENGLISH_SECTIONS = [
+  { title: 'Grammar', icon: '✏️', tag: 'grammar', count: 'Module 1–10 · 300 savol', gridId: 'grammarGrid' },
+  { title: 'Vocabulary', icon: '📖', tag: 'vocabulary', count: 'Module 11–14 · 120 savol', gridId: 'vocabGrid' },
+  { title: 'Reading', icon: '📄', tag: 'reading', count: 'Module 15–17 · 90 savol', gridId: 'readingGrid' },
+  { title: 'Mock Testlar', icon: '📝', tag: 'mixed', count: 'Module 18–20 · 90 savol', gridId: 'mockGrid' },
+];
+
+const MATH_SECTIONS = [
+  { title: 'Algebra', icon: '🔢', tag: 'algebra', count: 'Module 1–10 · 300 savol', gridId: 'algebraGrid' },
+  { title: 'Geometriya', icon: '📐', tag: 'geometry', count: 'Module 11–16 · 180 savol', gridId: 'geometryGrid' },
+  { title: 'Trigonometriya', icon: '📊', tag: 'trigonometry', count: 'Module 17–20 · 120 savol', gridId: 'trigGrid' },
+  { title: 'Calculus (Tahlil)', icon: '∫', tag: 'calculus', count: 'Module 21–27 · 210 savol', gridId: 'calculusGrid' },
+];
+
+function renderModules(mods, sections, isPro) {
+  const container = document.getElementById('modulesContainer');
+  container.innerHTML = sections.map(s => `
+    <div class="topic-section">
+      <div class="topic-head">
+        <span class="topic-icon">${s.icon}</span>
+        <span class="topic-name">${s.title}</span>
+        <span class="topic-count">${s.count}</span>
+      </div>
+      <div class="modules-big-grid" id="${s.gridId}"></div>
+    </div>`).join('');
+
+  sections.forEach(s => {
+    const grid = document.getElementById(s.gridId);
+    const filtered = mods.filter(m => m.tag === s.tag);
+    grid.innerHTML = filtered.map(m => {
+      const locked = m.plan === 'pro' && !isPro;
+      return `<div class="mbg-card ${m.tag}${locked?' locked':''}" onclick="${locked?"location.href='payment.html'":'startMod('+m.n+')'}">
+        <div class="mbg-num">MODULE ${String(m.n).padStart(2,'0')} · ${m.plan==='free'?'BEPUL':'PRO'}</div>
+        <div class="mbg-title">${locked?'🔒 ':''}${m.title}</div>
+        <div class="mbg-subtopics">${m.sub}</div>
+        <div class="mbg-meta">
+          <span class="mbg-q">30 savol · 30 daqiqa</span>
+          <span class="mbg-btn">${locked?'Pro →':'Boshlash →'}</span>
+        </div>
+      </div>`;
+    }).join('');
+  });
+}
+
+const subj = session?.subject || 'english';
+const isPro = session?.plan === 'pro';
+
+// Update subject badge
+const badge = document.getElementById('subjectBadge');
+if (badge) {
+  badge.textContent = subj === 'math' ? '📐 Matematika' : '🇬🇧 Ingliz tili';
+  badge.className = 'subject-badge ' + subj;
+}
+
+if (subj === 'math') {
+  renderModules(MATH_MODS, MATH_SECTIONS, isPro);
+} else {
+  renderModules(ENGLISH_MODS, ENGLISH_SECTIONS, isPro);
+}
+
+function startMod(n) { location.href = 'test.html?mod=' + n; }
+function changeSubject() {
+  const s = JSON.parse(localStorage.getItem('al_user') || 'null');
+  if (s) { s.subject = null; localStorage.setItem('al_user', JSON.stringify(s)); }
+  location.href = 'subjects.html';
+}
+</script>
+</body>
+</html>

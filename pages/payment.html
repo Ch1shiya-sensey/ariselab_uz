@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>To'lov — AriseLabs</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/main.css"><link rel="stylesheet" href="../css/pages.css">
+</head>
+<body class="page-body">
+<script src="../js/utils.js"></script>
+<nav class="navbar"><a href="../index.html" class="nav-logo">Arise<span>Labs</span></a><div class="nav-right"><div class="lang-toggle"><button class="lang-btn active" data-lang="uz" onclick="setLang('uz')">UZ</button><button class="lang-btn" data-lang="ru" onclick="setLang('ru')">RU</button></div><button class="theme-btn" onclick="toggleTheme()"><span class="theme-icon">☀</span></button><a href="dashboard.html" class="btn btn-ghost btn-sm" data-uz="← Dashboard" data-ru="← Главная">← Dashboard</a></div></nav>
+
+<div class="pay-page" style="padding-top:80px">
+  <div style="max-width:860px;margin:0 auto">
+    <div style="text-align:center;margin-bottom:32px">
+      <span class="section-badge" data-uz="To'lov" data-ru="Оплата">To'lov</span>
+      <h1 class="section-title" style="margin-bottom:8px" data-uz="Obunangizni <em>yangilang</em>" data-ru="Обновите <em>подписку</em>">Obunangizni <em>yangilang</em></h1>
+      <p style="color:var(--text2)" data-uz="Tez va oson to'lov — 10 daqiqada kirish." data-ru="Быстрая оплата — доступ за 10 минут.">Tez va oson to'lov — 10 daqiqada kirish.</p>
+    </div>
+
+    <!-- PLAN TABS -->
+    <div class="plan-tabs" style="justify-content:center;margin-bottom:24px">
+      <button class="plan-tab active" data-plan="pro" onclick="selectPlanTab('pro')" data-uz="⚡ Pro — 36,000 UZS/oy" data-ru="⚡ Pro — 36 000 UZS/мес">⚡ Pro — 36,000 UZS/oy</button>
+      <button class="plan-tab" data-plan="premium" onclick="selectPlanTab('premium')" data-uz="👑 Premium — 76,000 UZS/oy" data-ru="👑 Premium — 76 000 UZS/мес">👑 Premium — 76,000 UZS/oy</button>
+    </div>
+
+    <div class="pay-wrap">
+      <!-- LEFT -->
+      <div>
+        <div class="plan-box">
+          <div class="pb-label" data-uz="TANLANGAN REJA" data-ru="ВЫБРАННЫЙ ПЛАН">TANLANGAN REJA</div>
+          <div id="pbName" style="font-size:26px;font-weight:800;color:#fff">Pro</div>
+          <div id="pbPrice" style="font-size:14px;color:rgba(255,255,255,.8)">36,000 UZS/oy</div>
+        </div>
+        <!-- PROMO -->
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:14px">
+          <div style="font-size:11px;font-weight:700;color:var(--purple);letter-spacing:.1em;margin-bottom:10px">🏷 PROMO KOD</div>
+          <div style="display:flex;gap:8px">
+            <input type="text" id="promoInput" class="form-input" placeholder="ARISE10, DTM2025..." style="flex:1">
+            <button class="btn btn-primary btn-sm" onclick="applyPromo()" data-uz="Qo'llash" data-ru="Применить">Qo'llash</button>
+          </div>
+          <div id="promoMsg" style="font-size:13px;margin-top:8px"></div>
+        </div>
+        <!-- CARD -->
+        <div class="card-box">
+          <div class="cb-title" data-uz="To'lovni o'tkazing" data-ru="Переведите оплату">To'lovni o'tkazing</div>
+          <div class="cb-sub" id="payDesc" data-uz="Kartaga aynan 36,000 UZS yuboring" data-ru="Переведите ровно 36 000 UZS на карту">Kartaga aynan 36,000 UZS yuboring</div>
+          <!-- ✏️ KARTA RAQAMINGIZNI SHU YERGA YOZING -->
+          <div class="card-row">
+            <div><div class="cr-label" data-uz="Karta raqami" data-ru="Номер карты">Karta raqami</div><div class="cr-val">9860 1666 5382 9340</div></div>
+            <button class="cr-copy" id="cb1" onclick="copyText('8600123456789012','cb1')" data-uz="Nusxa" data-ru="Копировать">Nusxa</button>
+          </div>
+          <!-- ✏️ ISMINGIZNI SHU YERGA YOZING -->
+          <div class="card-row">
+            <div><div class="cr-label" data-uz="Karta egasi" data-ru="Владелец карты">Karta egasi</div><div class="cr-val">Islomjon.K</div></div>
+          </div>
+          <div class="card-row">
+            <div><div class="cr-label" data-uz="Summa" data-ru="Сумма">Summa</div><div class="cr-val" id="amountVal">36,000 UZS</div></div>
+            <button class="cr-copy" id="cb2" onclick="copyText('36000','cb2')" data-uz="Nusxa" data-ru="Копировать">Nusxa</button>
+          </div>
+          <div class="pay-warn" data-uz="⚠️ Yuqoridagi summani ANIQ yuboring. Boshqa summa tekshiruvda muammo yaratishi mumkin." data-ru="⚠️ Переводите ТОЧНО указанную сумму. Другая сумма может вызвать проблемы при проверке.">⚠️ Yuqoridagi summani ANIQ yuboring.</div>
+        </div>
+      </div>
+
+      <!-- RIGHT -->
+      <div>
+        <div class="after-box" style="margin-bottom:14px">
+          <div style="font-size:2.5rem;margin-bottom:12px">✅</div>
+          <h3 style="font-size:18px;font-weight:700;margin-bottom:16px" data-uz="To'lovdan keyin nima qilish kerak?" data-ru="Что делать после оплаты?">To'lovdan keyin nima qilish kerak?</h3>
+          <ol class="after-steps">
+            <li><strong data-uz="Chekni saqlang" data-ru="Сохраните чек">Chekni saqlang</strong><p data-uz="Bank ilovasidan to'lov chekining skrinshotini oling." data-ru="Сделайте скриншот чека в банковском приложении.">Bank ilovasidan to'lov chekining skrinshotini oling.</p></li>
+            <li><strong data-uz="Telegramga yuboring" data-ru="Отправьте в Telegram">Telegramga yuboring</strong><p data-uz="Chek skrinshotini va login'ingizni quyidagi Telegramga yuboring:" data-ru="Отправьте скриншот чека и ваш логин в Telegram:">Chek skrinshotini va login'ingizni quyidagi Telegramga yuboring:</p>
+            <!-- ✏️ TELEGRAM USERNAME'INGIZNI SHU YERGA YOZING -->
+            <a href="https://t.me/meloneex" target="_blank" id="tgBtn" class="tg-btn">✈ @meloneex</a></li>
+            <li><strong data-uz="Kirish ma'lumotlarini oling" data-ru="Получите данные для входа">Kirish ma'lumotlarini oling</strong><p data-uz="10 daqiqa ichida (9:00-22:00) login va parolingiz yuboriladi." data-ru="В течение 10 минут (9:00-22:00) вам вышлют логин и пароль.">10 daqiqa ichida login va parolingiz yuboriladi.</p></li>
+          </ol>
+        </div>
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;text-align:center">
+          <p style="font-size:14px;color:var(--text2);margin-bottom:12px" data-uz="Allaqachon to'lov qildingizmi va login oldingizmi?" data-ru="Уже оплатили и получили логин?">Allaqachon to'lov qildingizmi va login oldingizmi?</p>
+          <a href="login.html" class="btn btn-outline btn-full" data-uz="Kirish →" data-ru="Войти →">Kirish →</a>
+        </div>
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;margin-top:12px;font-size:13px">
+          <div style="font-weight:700;margin-bottom:6px" data-uz="📞 Savollar uchun:" data-ru="📞 По вопросам:">📞 Savollar uchun:</div>
+          <a href="https://t.me/meloneex" target="_blank" style="color:var(--purple);font-weight:600">✈ Telegram: @meloneex</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="music-bar"><button class="music-toggle" onclick="toggleMusic()"><span id="musicIcon">♪</span></button><div class="music-info"><div class="music-name">Focus Mode</div></div><div class="music-waves" id="musicBars"><span></span><span></span><span></span><span></span></div></div>
+<div id="toast" class="toast"></div>
+<script src="../js/payment.js"></script>
+<script>
+// Set plan from URL param
+const _pp=new URLSearchParams(location.search).get('plan');
+if(_pp==='premium') selectPlanTab('premium');
+</script>
+</body></html>

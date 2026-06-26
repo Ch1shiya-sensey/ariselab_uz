@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard — AriseLabs</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/main.css"><link rel="stylesheet" href="../css/pages.css">
+</head>
+<body class="page-body">
+<script src="../js/utils.js"></script>
+<div class="dash-wrap">
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <a href="../index.html" class="sb-logo">Arise<span>Labs</span></a>
+  <nav class="sb-nav">
+    <div class="sb-section" data-uz="ASOSIY" data-ru="ГЛАВНОЕ">ASOSIY</div>
+    <button class="sb-link active" onclick="showView('home')"><span class="sb-icon">🏠</span><span data-uz="Dashboard" data-ru="Главная">Dashboard</span></button>
+    <button class="sb-link" onclick="showView('modules')"><span class="sb-icon">📚</span><span data-uz="Modullar" data-ru="Модули">Modullar</span></button>
+    <button class="sb-link" onclick="showView('stats')"><span class="sb-icon">📊</span><span data-uz="Statistika" data-ru="Статистика">Statistika</span></button>
+    <div class="sb-section" style="margin-top:8px" data-uz="FANLAR" data-ru="ПРЕДМЕТЫ">FANLAR</div>
+    <button class="sb-link" onclick="showView('modules');loadModules('english')"><span class="sb-icon">🇬🇧</span><span data-uz="Ingliz tili" data-ru="Английский">Ingliz tili</span></button>
+    <button class="sb-link" onclick="showView('modules');loadModules('math')"><span class="sb-icon">📐</span><span data-uz="Matematika" data-ru="Математика">Matematika</span></button>
+    <button class="sb-link" onclick="showView('modules');loadModules('history')"><span class="sb-icon">📜</span><span data-uz="Tarix" data-ru="История">Tarix</span></button>
+    <div class="sb-section" style="margin-top:8px" data-uz="BOSHQA" data-ru="ПРОЧЕЕ">BOSHQA</div>
+    <button class="sb-link" onclick="showView('ai')"><span class="sb-icon">🤖</span><span data-uz="AI Yordamchi" data-ru="ИИ Ассистент">AI Yordamchi</span></button>
+    <button class="sb-link" onclick="window.location.href='payment.html'"><span class="sb-icon">⚡</span><span data-uz="Obunani yangilash" data-ru="Обновить подписку">Obunani yangilash</span></button>
+  </nav>
+  <div class="sb-bottom">
+    <div class="sb-user"><div class="sb-av u-initial">U</div><div class="sb-user-info"><div class="sb-user-name u-name">—</div><span class="sb-plan-tag u-plan tag-free">FREE</span></div></div>
+    <button class="sb-logout" onclick="logout()" data-uz="← Chiqish" data-ru="← Выйти">← Chiqish</button>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="dash-main">
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <button class="burger-sb" onclick="toggleSidebar()">☰</button>
+      <div class="topbar-title" id="topbarTitle" data-uz="Dashboard" data-ru="Главная">Dashboard</div>
+    </div>
+    <div class="topbar-right">
+      <div class="lang-toggle"><button class="lang-btn active" data-lang="uz" onclick="setLang('uz')">UZ</button><button class="lang-btn" data-lang="ru" onclick="setLang('ru')">RU</button></div>
+      <button class="theme-btn" onclick="toggleTheme()"><span class="theme-icon">☀</span></button>
+      <span style="font-size:13px;color:var(--text2)" class="u-name">—</span>
+    </div>
+  </div>
+
+  <div class="dash-content">
+
+    <!-- HOME VIEW -->
+    <div id="view-home">
+      <div class="welcome-banner">
+        <div><h2 data-uz="Xush kelibsiz!" data-ru="Добро пожаловать!">Xush kelibsiz, <span class="u-name"></span>! 👋</h2><p data-uz="Bugun qaysi fandan boshlaysiz?" data-ru="С какого предмета начнёте сегодня?">Bugun qaysi fandan boshlaysiz?</p></div>
+        <a href="payment.html" class="btn btn-sm" style="background:#fff;color:var(--purple);font-weight:800" data-uz="⚡ Pro olish" data-ru="⚡ Получить Pro">⚡ Pro olish</a>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-val" id="statTests">0</div><div class="stat-lbl" data-uz="Testlar" data-ru="Тестов">Testlar</div></div>
+        <div class="stat-card"><div class="stat-val" id="statAvg">—</div><div class="stat-lbl" data-uz="O'rtacha" data-ru="Среднее">O'rtacha</div></div>
+        <div class="stat-card"><div class="stat-val" id="statBest">—</div><div class="stat-lbl" data-uz="Eng yaxshi" data-ru="Лучший">Eng yaxshi</div></div>
+        <div class="stat-card"><div class="stat-val u-plan" style="font-size:1rem">FREE</div><div class="stat-lbl" data-uz="Obuna" data-ru="Подписка">Obuna</div></div>
+      </div>
+      <!-- upgrade banner -->
+      <div class="upgrade-banner" id="upgradeBanner" style="display:none">
+        <div><h3 data-uz="🚀 Pro yoki Premium ga o'ting!" data-ru="🚀 Перейдите на Pro или Premium!">🚀 Pro yoki Premium ga o'ting!</h3><p data-uz="Hozir faqat 6 ta moduldan foydalanayapsiz. 60 ta modul oching!" data-ru="Сейчас используете только 6 модулей. Откройте 60!">Hozir faqat 6 ta moduldan foydalanayapsiz. 60 ta modul oching!</p></div>
+        <div class="upgrade-btns">
+          <a href="payment.html?plan=pro" class="btn btn-primary btn-sm">Pro — 36,000 UZS</a>
+          <a href="payment.html?plan=premium" class="btn btn-sm" style="background:#f59e0b;color:#000;font-weight:800;border-radius:9px;padding:7px 14px;text-decoration:none">Premium — 76,000 UZS</a>
+        </div>
+      </div>
+      <!-- subject cards -->
+      <div class="section-h" data-uz="Fanlar" data-ru="Предметы">Fanlar</div>
+      <div class="subjects-row" style="margin-bottom:28px">
+        <div class="subject-card english" onclick="showView('modules');loadModules('english')" style="cursor:pointer;background:var(--card)">
+          <div class="sc-icon">🇬🇧</div><div class="sc-title" data-uz="Ingliz tili" data-ru="Английский язык">Ingliz tili</div>
+          <div class="sc-meta" data-uz="20 modul · 600+ savol" data-ru="20 модулей · 600+ вопросов">20 modul · 600+ savol</div>
+          <div class="sc-bar"><div class="sc-bar-fill english" id="bar_english" style="width:0%"></div></div>
+        </div>
+        <div class="subject-card math" onclick="showView('modules');loadModules('math')" style="cursor:pointer;background:var(--card)">
+          <div class="sc-icon">📐</div><div class="sc-title" data-uz="Matematika" data-ru="Математика">Matematika</div>
+          <div class="sc-meta" data-uz="20 modul · 600+ savol" data-ru="20 модулей · 600+ вопросов">20 modul · 600+ savol</div>
+          <div class="sc-bar"><div class="sc-bar-fill math" id="bar_math" style="width:0%"></div></div>
+        </div>
+        <div class="subject-card history" onclick="showView('modules');loadModules('history')" style="cursor:pointer;background:var(--card)">
+          <div class="sc-icon">📜</div><div class="sc-title" data-uz="Tarix" data-ru="История">Tarix</div>
+          <div class="sc-meta" data-uz="20 modul · 600+ savol" data-ru="20 модулей · 600+ вопросов">20 modul · 600+ savol</div>
+          <div class="sc-bar"><div class="sc-bar-fill history" id="bar_history" style="width:0%"></div></div>
+        </div>
+      </div>
+      <div class="section-h" data-uz="So'nggi natijalar" data-ru="Последние результаты">So'nggi natijalar</div>
+      <div class="results-table" id="recentResults"><div class="rt-empty">Hali test ishlanmagan 🚀</div></div>
+    </div>
+
+    <!-- MODULES VIEW -->
+    <div id="view-modules" style="display:none">
+      <div class="section-h" id="modulesTitle">Modullar</div>
+      <div style="display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap">
+        <button class="subj-tab btn btn-sm" data-subj="english" onclick="loadModules('english')" style="border:2px solid var(--purple);background:var(--purpleD);color:var(--purple)">🇬🇧 Ingliz tili</button>
+        <button class="subj-tab btn btn-sm" data-subj="math" onclick="loadModules('math')" style="border:2px solid var(--border);background:transparent;color:var(--text2)">📐 Matematika</button>
+        <button class="subj-tab btn btn-sm" data-subj="history" onclick="loadModules('history')" style="border:2px solid var(--border);background:transparent;color:var(--text2)">📜 Tarix</button>
+      </div>
+      <div class="modules-grid" id="modulesGrid"></div>
+      <div id="freeWarning" style="display:none;margin-top:16px;background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.2);border-radius:12px;padding:16px;font-size:13px;color:var(--text2)">
+        🔒 <strong data-uz="Bepul obunada faqat har fandan 2 ta modul mavjud." data-ru="В бесплатной подписке только 2 модуля по каждому предмету.">Bepul obunada faqat har fandan 2 ta modul mavjud.</strong>
+        <a href="payment.html?plan=pro" style="color:var(--purple);font-weight:700" data-uz=" Pro yoki Premium ga o'ting →" data-ru=" Перейдите на Pro или Premium →"> Pro yoki Premium ga o'ting →</a>
+      </div>
+    </div>
+
+    <!-- STATS VIEW -->
+    <div id="view-stats" style="display:none">
+      <div class="section-h" data-uz="Statistika" data-ru="Статистика">Statistika</div>
+      <div id="statsContent"></div>
+    </div>
+
+    <!-- AI VIEW -->
+    <div id="view-ai" style="display:none">
+      <div class="section-h">🤖 AI Yordamchi</div>
+      <div id="aiLocked" style="display:none;text-align:center;padding:3rem;background:var(--card);border:1px solid var(--border);border-radius:16px">
+        <div style="font-size:3rem;margin-bottom:12px">🔒</div>
+        <div style="font-size:16px;font-weight:700;margin-bottom:8px" data-uz="AI Yordamchi Pro va Premium uchun" data-ru="ИИ Ассистент для Pro и Premium">AI Yordamchi Pro va Premium uchun</div>
+        <p style="color:var(--text2);margin-bottom:20px" data-uz="Sun'iy intellekt yordamida istalgan savolingizga javob oling." data-ru="Получайте ответы на любые вопросы с помощью ИИ.">Sun'iy intellekt yordamida istalgan savolingizga javob oling.</p>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+          <a href="payment.html?plan=pro" class="btn btn-primary">Pro — 36,000 UZS →</a>
+          <a href="payment.html?plan=premium" class="btn" style="background:#f59e0b;color:#000;font-weight:800;border-radius:12px;padding:11px 22px;text-decoration:none">Premium — 76,000 UZS →</a>
+        </div>
+      </div>
+      <div id="aiUnlocked" style="display:none;max-width:700px">
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden">
+          <div style="padding:14px 18px;background:linear-gradient(135deg,var(--purple),#c084fc);display:flex;align-items:center;gap:10px">
+            <span style="width:8px;height:8px;border-radius:50%;background:#fff;animation:pulse 1.4s infinite;display:block"></span>
+            <span style="font-weight:700;color:#fff" data-uz="AriseLabs AI — Matematika, Ingliz tili, Tarix" data-ru="AriseLabs ИИ — Математика, Английский, История">AriseLabs AI — Matematika, Ingliz tili, Tarix</span>
+          </div>
+          <div id="aiMsgs" style="height:320px;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px">
+            <div style="background:var(--purpleD);border-radius:4px 12px 12px 12px;padding:10px 14px;font-size:13px;color:var(--text);max-width:85%;align-self:flex-start" data-uz="Salom! Men AriseLabs AI yordamchisiman 🎓 Matematika, Ingliz tili yoki Tarix bo'yicha savolingizni bering!" data-ru="Привет! Я ИИ-ассистент AriseLabs 🎓 Задайте вопрос по математике, английскому или истории!">Salom! Men AriseLabs AI yordamchisiman 🎓 Matematika, Ingliz tili yoki Tarix bo'yicha savolingizni bering!</div>
+          </div>
+          <div style="padding:12px;border-top:1px solid var(--border);display:flex;gap:8px">
+            <input type="text" id="aiInput" class="form-input" placeholder="Savolingizni yozing..." style="flex:1">
+            <button class="btn btn-primary btn-sm" onclick="sendChat()">→</button>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+          <button class="btn btn-ghost btn-sm" onclick="document.getElementById('aiInput').value='Present Perfect qachon ishlatiladi?';sendChat()">Present Perfect</button>
+          <button class="btn btn-ghost btn-sm" onclick="document.getElementById('aiInput').value='Pifagor teoremasi nima?';sendChat()">Pifagor teoremasi</button>
+          <button class="btn btn-ghost btn-sm" onclick="document.getElementById('aiInput').value='Amir Temur haqida gapiring';sendChat()">Amir Temur</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<!-- AI FAB -->
+<div class="ai-fab"><button class="ai-fab-btn" onclick="showView('ai')" title="AI Yordamchi">🤖</button></div>
+
+
+<div class="music-bar"><button class="music-toggle" onclick="toggleMusic()"><span id="musicIcon">♪</span></button><div class="music-info"><div class="music-name">Focus Mode</div><div class="music-artist">Lo-fi</div></div><div class="music-waves" id="musicBars"><span></span><span></span><span></span><span></span></div></div>
+<div id="toast" class="toast"></div>
+
+<script src="../js/questions.js"></script>
+<script src="../js/dashboard.js"></script>
+<script>
+function showView(v){
+  ['home','modules','stats','ai'].forEach(n=>{
+    const el=document.getElementById('view-'+n);
+    if(el) el.style.display=n===v?'block':'none';
+  });
+  document.querySelectorAll('.sb-link').forEach(l=>l.classList.remove('active'));
+  const titles={home:'Dashboard',modules:'Modullar',stats:'Statistika',ai:'AI Yordamchi'};
+  const el=document.getElementById('topbarTitle');
+  if(el) el.textContent=titles[v]||v;
+  if(v==='stats') loadStatsView();
+  if(v==='ai'){
+    const plan=_plan;
+    document.getElementById('aiLocked').style.display=(plan==='free')?'block':'none';
+    document.getElementById('aiUnlocked').style.display=(plan!=='free')?'block':'none';
+  }
+}
+document.getElementById('aiInput')?.addEventListener('keydown',e=>{if(e.key==='Enter')sendChat();});
+
+// AI send for dashboard inline
+async function sendChat(){
+  const inp=document.getElementById('aiInput');
+  const msg=inp?.value?.trim(); if(!msg) return; inp.value='';
+  addMsg(msg,'user');
+  const tid='t'+Date.now(); addMsg('⏳...','bot',tid);
+  chatHistory.push({role:'user',content:msg});
+  try{
+    const res=await fetch('https://api.groq.com/openai/v1/chat/completions',{
+      method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+GROQ_KEY},
+      body:JSON.stringify({model:'llama-3.3-70b-versatile',messages:chatHistory,max_tokens:600,temperature:0.7})
+    });
+    const data=await res.json();
+    const reply=data.choices?.[0]?.message?.content;
+    document.getElementById(tid)?.remove();
+    if(reply){addMsg(reply,'bot');chatHistory.push({role:'assistant',content:reply});}
+    else addMsg('Xatolik. Qayta urining.','bot');
+  }catch(e){document.getElementById(tid)?.remove();addMsg('Internet xatoligi.','bot');}
+}
+function addMsg(t,type,id){
+  const c=document.getElementById('aiMsgs'); if(!c) return;
+  const d=document.createElement('div');
+  d.style.cssText=`max-width:85%;padding:10px 14px;border-radius:${type==='user'?'12px 4px 12px 12px':'4px 12px 12px 12px'};font-size:13px;line-height:1.6;align-self:${type==='user'?'flex-end':'flex-start'};background:${type==='user'?'var(--purple)':'var(--purpleD)'};color:${type==='user'?'#fff':'var(--text)'};`;
+  d.textContent=t; if(id)d.id=id; c.appendChild(d); c.scrollTop=c.scrollHeight;
+}
+</script>
+</body></html>

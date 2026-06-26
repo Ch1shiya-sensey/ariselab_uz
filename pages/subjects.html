@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fan Tanlash — AriseLabs</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/main.css">
+<style>
+.subjects-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--bg);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Animated background */
+.subjects-page::before {
+  content: '';
+  position: absolute;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(124,92,255,0.12) 0%, transparent 70%);
+  top: -200px; right: -200px;
+  pointer-events: none;
+}
+.subjects-page::after {
+  content: '';
+  position: absolute;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(99,160,255,0.08) 0%, transparent 70%);
+  bottom: -100px; left: -100px;
+  pointer-events: none;
+}
+
+.subjects-header {
+  text-align: center;
+  margin-bottom: 48px;
+  position: relative;
+  z-index: 1;
+}
+
+.subjects-logo {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--text);
+  text-decoration: none;
+  display: inline-block;
+  margin-bottom: 32px;
+}
+.subjects-logo span { color: var(--purple); }
+
+.subjects-greeting {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--purple);
+  background: var(--purpleD);
+  border: 1px solid rgba(124,92,255,0.3);
+  border-radius: 20px;
+  padding: 6px 16px;
+  display: inline-block;
+  margin-bottom: 16px;
+  font-family: var(--mono);
+}
+
+.subjects-title {
+  font-size: clamp(28px, 5vw, 44px);
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 12px;
+}
+.subjects-title em { color: var(--purple); font-style: normal; }
+
+.subjects-sub {
+  font-size: 15px;
+  color: var(--text2);
+  max-width: 420px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* Subject Cards Grid */
+.subjects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  max-width: 700px;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+.subject-card {
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: 24px;
+  padding: 32px 28px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+
+.subject-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.3s;
+  border-radius: 22px;
+}
+
+.subject-card.english::before {
+  background: linear-gradient(135deg, rgba(124,92,255,0.08), rgba(192,132,252,0.05));
+}
+.subject-card.math::before {
+  background: linear-gradient(135deg, rgba(34,197,94,0.08), rgba(16,163,74,0.05));
+}
+
+.subject-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+}
+
+.subject-card.english:hover {
+  border-color: var(--purple);
+  box-shadow: 0 24px 60px rgba(124,92,255,0.25);
+}
+.subject-card.math:hover {
+  border-color: var(--green);
+  box-shadow: 0 24px 60px rgba(34,197,94,0.2);
+}
+
+.subject-card:hover::before { opacity: 1; }
+
+.subject-card.selected.english {
+  border-color: var(--purple);
+  background: rgba(124,92,255,0.1);
+}
+.subject-card.selected.math {
+  border-color: var(--green);
+  background: rgba(34,197,94,0.08);
+}
+
+.sc-emoji {
+  font-size: 56px;
+  display: block;
+  margin-bottom: 16px;
+  filter: drop-shadow(0 4px 12px rgba(0,0,0,0.3));
+  transition: transform 0.3s;
+}
+.subject-card:hover .sc-emoji { transform: scale(1.15) rotate(-5deg); }
+
+.sc-name {
+  font-size: 24px;
+  font-weight: 800;
+  margin-bottom: 8px;
+  color: var(--text);
+}
+.subject-card.english .sc-name { color: var(--purple); }
+.subject-card.math .sc-name { color: var(--green); }
+
+.sc-desc {
+  font-size: 13px;
+  color: var(--text2);
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.sc-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+.sc-tag {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-family: var(--mono);
+}
+.english .sc-tag { background: var(--purpleD); color: var(--purple); }
+.math .sc-tag { background: rgba(34,197,94,0.12); color: var(--green); }
+
+.sc-modules {
+  font-size: 13px;
+  color: var(--text3);
+  font-family: var(--mono);
+  margin-bottom: 20px;
+}
+
+.sc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 24px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: var(--font);
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  width: 100%;
+  justify-content: center;
+}
+.english .sc-btn {
+  background: var(--purple);
+  color: #fff;
+}
+.english .sc-btn:hover { background: var(--purple2); }
+.math .sc-btn {
+  background: var(--green);
+  color: #fff;
+}
+.math .sc-btn:hover { background: #16a34a; }
+
+/* Bottom nav */
+.subjects-footer {
+  margin-top: 40px;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.sf-user {
+  font-size: 13px;
+  color: var(--text2);
+}
+.sf-user strong { color: var(--text); }
+
+.sf-logout {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 14px;
+  font-size: 12px;
+  color: var(--text3);
+  cursor: pointer;
+  font-family: var(--font);
+  transition: all 0.2s;
+}
+.sf-logout:hover { color: var(--red); border-color: rgba(239,68,68,0.4); }
+
+/* Theme + lang toggles */
+.subjects-controls {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  gap: 8px;
+  z-index: 100;
+}
+
+/* Math coming soon overlay */
+.sc-coming {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--green);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-family: var(--mono);
+  letter-spacing: 0.05em;
+}
+.sc-new {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--purple);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-family: var(--mono);
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.subject-card:nth-child(1) { animation: cardIn 0.5s 0.1s ease both; }
+.subject-card:nth-child(2) { animation: cardIn 0.5s 0.2s ease both; }
+
+@media(max-width: 600px) {
+  .subjects-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body class="page-body" style="padding-top:0">
+<script src="../js/theme.js"></script>
+
+<!-- Controls -->
+<div class="subjects-controls">
+  <div class="lang-toggle">
+    <button class="lang-btn active" id="langUZ" onclick="setLang('uz')">UZ</button>
+    <button class="lang-btn" id="langRU" onclick="setLang('ru')">RU</button>
+  </div>
+  <button class="theme-toggle" onclick="toggleTheme()"><span id="themeIcon">☀</span></button>
+</div>
+
+<div class="subjects-page">
+  <div class="subjects-header">
+    <a href="../index.html" class="subjects-logo">Arise<span>Labs</span></a>
+    <div class="subjects-greeting">👋 Xush kelibsiz, <span id="greetName">—</span>!</div>
+    <h1 class="subjects-title">Qaysi fanni<br><em>o'qimoqchisiz?</em></h1>
+    <p class="subjects-sub" data-uz="O'qimoqchi bo'lgan faningizni tanlang. Keyinchalik o'zgartirish mumkin." data-ru="Выберите предмет для изучения. Можно изменить позже.">
+      O'qimoqchi bo'lgan faningizni tanlang. Keyinchalik o'zgartirish mumkin.
+    </p>
+  </div>
+
+  <div class="subjects-grid">
+    <!-- ENGLISH -->
+    <div class="subject-card english" onclick="selectSubject('english')">
+      <span class="sc-new">✓ Mavjud</span>
+      <span class="sc-emoji">🇬🇧</span>
+      <div class="sc-name">Ingliz tili</div>
+      <div class="sc-desc" data-uz="DTM imtihoniga to'liq tayyorgarlik. Grammar, Vocabulary va Reading bo'limlari." data-ru="Полная подготовка к DTM. Грамматика, лексика и чтение.">
+        DTM imtihoniga to'liq tayyorgarlik. Grammar, Vocabulary va Reading bo'limlari.
+      </div>
+      <div class="sc-tags">
+        <span class="sc-tag">Grammar</span>
+        <span class="sc-tag">Vocabulary</span>
+        <span class="sc-tag">Reading</span>
+        <span class="sc-tag">Mock Tests</span>
+      </div>
+      <div class="sc-modules">20 ta modul · 600 savol · AI Yordamchi</div>
+      <button class="sc-btn" data-uz="Ingliz tilini tanlash →" data-ru="Выбрать английский →">Ingliz tilini tanlash →</button>
+    </div>
+
+    <!-- MATH -->
+    <div class="subject-card math" onclick="selectSubject('math')">
+      <span class="sc-coming">YANGI</span>
+      <span class="sc-emoji">📐</span>
+      <div class="sc-name">Matematika</div>
+      <div class="sc-desc" data-uz="DTM matematika bo'yicha tayyorgarlik. Algebra, Geometriya va boshqa mavzular." data-ru="Подготовка по математике DTM. Алгебра, геометрия и другое.">
+        DTM matematika bo'yicha tayyorgarlik. Algebra, Geometriya va boshqa mavzular.
+      </div>
+      <div class="sc-tags">
+        <span class="sc-tag">Algebra</span>
+        <span class="sc-tag">Geometriya</span>
+        <span class="sc-tag">Trigonometriya</span>
+        <span class="sc-tag">Mock Tests</span>
+      </div>
+      <div class="sc-modules">30 ta modul · 900 savol · AI Yordamchi</div>
+      <button class="sc-btn" data-uz="Matematikani tanlash →" data-ru="Выбрать математику →">Matematikani tanlash →</button>
+    </div>
+  </div>
+
+  <div class="subjects-footer">
+    <div class="sf-user">
+      Kirgan: <strong id="footerName">—</strong>
+    </div>
+    <button class="sf-logout" onclick="logout()" data-uz="← Chiqish" data-ru="← Выйти">← Chiqish</button>
+  </div>
+</div>
+
+<script src="../js/lang.js"></script>
+<script>
+// Auth check
+const session = JSON.parse(localStorage.getItem('al_user') || 'null');
+if (!session) { window.location.href = 'login.html'; }
+
+const name = session?.name || 'Foydalanuvchi';
+document.getElementById('greetName').textContent = name;
+document.getElementById('footerName').textContent = name;
+
+function selectSubject(subject) {
+  // Save subject to session
+  const updatedSession = { ...session, subject };
+  localStorage.setItem('al_user', JSON.stringify(updatedSession));
+  localStorage.setItem('al_subject', subject);
+
+  // Animate selected card
+  document.querySelectorAll('.subject-card').forEach(c => c.classList.remove('selected'));
+  event.currentTarget.classList.add('selected');
+
+  setTimeout(() => {
+    window.location.href = 'dashboard.html';
+  }, 300);
+}
+
+function logout() {
+  localStorage.removeItem('al_user');
+  window.location.href = '../index.html';
+}
+
+// If already has a subject, show it selected
+const saved = localStorage.getItem('al_subject');
+if (saved) {
+  document.querySelector(`.subject-card.${saved}`)?.classList.add('selected');
+}
+</script>
+</body>
+</html>

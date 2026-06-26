@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kirish — AriseLabs</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/main.css">
+<link rel="stylesheet" href="../css/pages.css">
+</head>
+<body id="loginPage" class="page-body">
+<script src="../js/utils.js"></script>
+<nav class="navbar">
+  <a href="../index.html" class="nav-logo">Arise<span>Labs</span></a>
+  <div class="nav-right">
+    <div class="lang-toggle"><button class="lang-btn active" data-lang="uz" onclick="setLang('uz')">UZ</button><button class="lang-btn" data-lang="ru" onclick="setLang('ru')">RU</button></div>
+    <button class="theme-btn" onclick="toggleTheme()"><span class="theme-icon">☀</span></button>
+  </div>
+</nav>
+<div class="auth-page">
+  <div class="auth-glow auth-g1"></div><div class="auth-glow auth-g2"></div>
+  <div class="auth-card">
+    <a href="../index.html" class="auth-logo">Arise<span>Labs</span></a>
+    <h2 class="auth-title" data-uz="Xush kelibsiz!" data-ru="Добро пожаловать!">Xush kelibsiz!</h2>
+    <p class="auth-sub" data-uz="Akkauntingizga kiring" data-ru="Войдите в аккаунт">Akkauntingizga kiring</p>
+    <div id="loginForm">
+      <div id="loginError" class="form-error"></div>
+      <div class="form-group"><label class="form-label">Login</label><input type="text" id="loginInput" class="form-input" placeholder="loginname" autocomplete="username"></div>
+      <div class="form-group"><label class="form-label" data-uz="Parol" data-ru="Пароль">Parol</label><div class="pass-wrap"><input type="password" id="passInput" class="form-input" placeholder="••••••••" autocomplete="current-password"><button class="pass-eye" onclick="togglePass('passInput')" type="button">👁</button></div></div>
+      <button class="btn btn-primary btn-full" onclick="doLogin()" style="margin-top:4px" data-uz="Kirish →" data-ru="Войти →">Kirish →</button>
+    </div>
+    <div class="auth-divider"><span data-uz="yoki" data-ru="или">yoki</span></div>
+    <p class="auth-footer"><span data-uz="Akkaunt yo'qmi?" data-ru="Нет аккаунта?">Akkaunt yo'qmi?</span> <a href="register.html" data-uz="Ro'yxatdan o'tish →" data-ru="Зарегистрироваться →">Ro'yxatdan o'tish →</a></p>
+    <p style="text-align:center;font-size:12px;color:var(--text3);margin-top:8px"><span data-uz="To'lov qildingizmi? Muammo bo'lsa:" data-ru="Оплатили? Вопросы:">To'lov qildingizmi? Muammo bo'lsa:</span> <a href="https://t.me/meloneex" target="_blank" style="color:var(--purple)">Telegram</a></p>
+  </div>
+</div>
+
+<div class="music-bar"><button class="music-toggle" onclick="toggleMusic()"><span id="musicIcon">♪</span></button><div class="music-info"><div class="music-name">Focus Mode</div></div><div class="music-waves" id="musicBars"><span></span><span></span><span></span><span></span></div></div>
+<div id="toast" class="toast"></div>
+<script src="../js/auth.js"></script>
+</body>
+</html>

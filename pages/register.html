@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ro'yxatdan o'tish — AriseLabs</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/main.css"><link rel="stylesheet" href="../css/pages.css">
+</head>
+<body id="registerPage" class="page-body">
+<script src="../js/utils.js"></script>
+<nav class="navbar"><a href="../index.html" class="nav-logo">Arise<span>Labs</span></a><div class="nav-right"><div class="lang-toggle"><button class="lang-btn active" data-lang="uz" onclick="setLang('uz')">UZ</button><button class="lang-btn" data-lang="ru" onclick="setLang('ru')">RU</button></div><button class="theme-btn" onclick="toggleTheme()"><span class="theme-icon">☀</span></button></div></nav>
+<div class="auth-page">
+<div class="auth-glow auth-g1"></div><div class="auth-glow auth-g2"></div>
+<div class="auth-card">
+  <a href="../index.html" class="auth-logo">Arise<span>Labs</span></a>
+  <h2 class="auth-title" data-uz="Ro'yxatdan o'tish" data-ru="Регистрация">Ro'yxatdan o'tish</h2>
+  <p class="auth-sub" data-uz="Bepul akkaunt yarating" data-ru="Создайте бесплатный аккаунт">Bepul akkaunt yarating</p>
+  <div id="registerForm">
+    <div id="regError" class="form-error"></div>
+    <div class="form-group"><label class="form-label" data-uz="Ismingiz" data-ru="Ваше имя">Ismingiz</label><input type="text" id="regName" class="form-input" placeholder="Ism Familiya"></div>
+    <div class="form-group"><label class="form-label" data-uz="Login (lotin harflari)" data-ru="Логин (латиница)">Login</label><input type="text" id="regLogin" class="form-input" placeholder="loginname" autocomplete="username"></div>
+    <div class="form-group"><label class="form-label" data-uz="Parol (kamida 6 belgi)" data-ru="Пароль (мин. 6 символов)">Parol</label><div class="pass-wrap"><input type="password" id="regPass" class="form-input" placeholder="••••••••" autocomplete="new-password"><button class="pass-eye" onclick="togglePass('regPass')" type="button">👁</button></div></div>
+    <div class="form-group"><label class="form-label" data-uz="Parolni tasdiqlang" data-ru="Подтвердите пароль">Parolni tasdiqlang</label><div class="pass-wrap"><input type="password" id="regPass2" class="form-input" placeholder="••••••••" autocomplete="new-password"><button class="pass-eye" onclick="togglePass('regPass2')" type="button">👁</button></div></div>
+    <div style="background:rgba(124,92,255,.1);border:1px solid rgba(124,92,255,.3);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--text2);margin-bottom:14px" data-uz="📋 Bepul: har fandan 2 ta modul. Pro uchun to'lov sahifasiga o'ting." data-ru="📋 Бесплатно: 2 модуля по каждому предмету. Для Pro — перейдите на страницу оплаты.">📋 Bepul: har fandan 2 ta modul. Pro uchun to'lov sahifasiga o'ting.</div>
+    <button class="btn btn-primary btn-full" onclick="doRegister()" data-uz="Ro'yxatdan o'tish →" data-ru="Зарегистрироваться →">Ro'yxatdan o'tish →</button>
+  </div>
+  <div class="auth-divider"><span data-uz="yoki" data-ru="или">yoki</span></div>
+  <p class="auth-footer"><span data-uz="Akkauntingiz bormi?" data-ru="Уже есть аккаунт?">Akkauntingiz bormi?</span> <a href="login.html" data-uz="Kirish →" data-ru="Войти →">Kirish →</a></p>
+</div>
+</div>
+
+<div class="music-bar"><button class="music-toggle" onclick="toggleMusic()"><span id="musicIcon">♪</span></button><div class="music-info"><div class="music-name">Focus Mode</div></div><div class="music-waves" id="musicBars"><span></span><span></span><span></span><span></span></div></div>
+<div id="toast" class="toast"></div>
+<script src="../js/auth.js"></script>
+</body></html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Natijalar — AriseLabs</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/main.css">
+<link rel="stylesheet" href="../css/dashboard.css">
+<style>
+.subject-badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:5px 12px;border-radius:20px;margin-bottom:8px;font-family:var(--mono)}
+.subject-badge.english{background:var(--purpleD);color:var(--purple);border:1px solid rgba(124,92,255,0.3)}
+.subject-badge.math{background:rgba(34,197,94,0.1);color:var(--green);border:1px solid rgba(34,197,94,0.3)}
+.sb-switch{background:none;border:1px solid var(--border);color:var(--text3);border-radius:8px;padding:5px 10px;font-size:11px;cursor:pointer;font-family:var(--font);transition:all .2s;display:block;width:100%;margin-top:6px}
+.sb-switch:hover{border-color:var(--purple);color:var(--purple)}
+.results-header{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:24px}
+.rh-box{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;text-align:center}
+.rh-val{font-size:28px;font-weight:800;color:var(--purple);font-family:var(--mono)}
+.rh-lbl{font-size:12px;color:var(--text2);margin-top:4px}
+.results-full{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.rf-row{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:10px;padding:13px 18px;border-bottom:1px solid var(--border);align-items:center;font-size:14px}
+.rf-row:last-child{border-bottom:none}
+.rf-head{background:var(--bg2);font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.05em}
+.rf-empty{text-align:center;padding:3rem;color:var(--text2)}
+.bar-wrap{height:5px;background:var(--border);border-radius:3px;margin-top:4px;overflow:hidden}
+.bar-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--purple),#c084fc)}
+.bar-fill.math{background:linear-gradient(90deg,var(--green),#4ade80)}
+.clear-btn{background:none;border:1px solid rgba(239,68,68,.4);color:var(--red);border-radius:8px;padding:7px 14px;font-size:13px;cursor:pointer;font-family:var(--font);transition:all .2s}
+.clear-btn:hover{background:rgba(239,68,68,.1)}
+.subject-tabs{display:flex;gap:8px;margin-bottom:20px}
+.stab{padding:7px 16px;border-radius:20px;border:1.5px solid var(--border);background:transparent;font-size:13px;font-weight:600;color:var(--text2);cursor:pointer;transition:all .2s;font-family:var(--font)}
+.stab.active-en{background:var(--purple);color:#fff;border-color:var(--purple)}
+.stab.active-math{background:var(--green);color:#fff;border-color:var(--green)}
+</style>
+</head>
+<body class="page-body">
+<script src="../js/theme.js"></script>
+
+<div class="dash-wrap">
+<aside class="sidebar" id="sidebar">
+  <a href="dashboard.html" class="sb-logo">Arise<span>Labs</span></a>
+  <nav class="sb-nav">
+    <a href="dashboard.html" class="sb-link"><span class="sb-icon">🏠</span>Dashboard</a>
+    <a href="tests.html"     class="sb-link"><span class="sb-icon">📝</span>Mock Testlar</a>
+    <a href="modules.html"   class="sb-link"><span class="sb-icon">📚</span>Modullar</a>
+    <a href="results.html"   class="sb-link active"><span class="sb-icon">📊</span>Natijalar</a>
+    <a href="subjects.html"  class="sb-link"><span class="sb-icon">🎓</span>Fanlar</a>
+    <a href="profile.html"   class="sb-link"><span class="sb-icon">👤</span>Profil</a>
+  </nav>
+  <div class="sb-bottom">
+    <div style="padding:0 0 6px">
+      <div id="subjectBadge" class="subject-badge english">🇬🇧 Ingliz tili</div>
+      <button class="sb-switch" onclick="changeSubject()">⇄ Fan o'zgartirish</button>
+    </div>
+    <div class="sb-plan-chip"><span class="sb-plan-badge planBadge">FREE</span><span class="sb-plan-info userName">—</span></div>
+    <button class="sb-logout" onclick="logout()">← Chiqish</button>
+  </div>
+</aside>
+
+<div class="dash-main">
+  <div class="topbar">
+    <div class="topbar-left">
+      <button class="burger-sb" onclick="toggleSidebar()">☰</button>
+      <div class="topbar-title">Natijalarim</div>
+    </div>
+    <div class="topbar-right">
+      <div class="lang-toggle">
+        <button class="lang-btn active" id="langUZ" onclick="setLang('uz')">UZ</button>
+        <button class="lang-btn" id="langRU" onclick="setLang('ru')">RU</button>
+      </div>
+      <button class="theme-toggle" onclick="toggleTheme()"><span id="themeIcon">☀</span></button>
+      <div class="topbar-user"><span class="userName">—</span><div class="user-av userInitial">U</div></div>
+    </div>
+  </div>
+
+  <div class="dash-content">
+    <div class="dc-inner">
+      <!-- Subject tabs -->
+      <div class="subject-tabs">
+        <button class="stab" id="tabEn" onclick="showSubjectResults('english')">🇬🇧 Ingliz tili</button>
+        <button class="stab" id="tabMath" onclick="showSubjectResults('math')">📐 Matematika</button>
+      </div>
+
+      <div class="results-header" id="resultsHeader"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <div class="section-h" id="resultsTitle">Test tarixi</div>
+        <button class="clear-btn" onclick="clearResults()">Tarixni tozalash</button>
+      </div>
+      <div class="results-full" id="resultsList"></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="ai-chat-fab"><button class="ai-fab-btn" onclick="toggleChat()">🤖</button></div>
+<div class="ai-chat-box" id="aiChatBox">
+  <div class="ai-chat-header"><span class="ai-dot"></span><span>AI Yordamchi</span><button onclick="toggleChat()">✕</button></div>
+  <div class="ai-messages" id="chatMessages"><div class="ai-msg bot">Savol bering! 🎓</div></div>
+  <div class="ai-chat-input"><input type="text" id="chatInput" placeholder="Savol bering..."><button onclick="sendChatMsg()">→</button></div>
+</div>
+
+<script src="../js/lang.js"></script>
+<script src="../js/dashboard.js"></script>
+<script>
+let currentResultSubject = subject || 'english';
+
+function showSubjectResults(subj) {
+  currentResultSubject = subj;
+  const isMath = subj === 'math';
+
+  // Update tabs
+  document.getElementById('tabEn').className   = 'stab' + (subj === 'english' ? ' active-en' : '');
+  document.getElementById('tabMath').className = 'stab' + (isMath ? ' active-math' : '');
+  document.getElementById('resultsTitle').textContent = isMath ? 'Matematika tarixi' : 'Ingliz tili tarixi';
+
+  const results = JSON.parse(localStorage.getItem(`al_results_${session?.login}_${subj}`) || '[]');
+  const total   = results.length;
+  const avg     = total ? Math.round(results.reduce((a,r) => a+r.percent,0)/total) : 0;
+  const best    = total ? Math.max(...results.map(r=>r.percent)) : 0;
+  const mins    = results.reduce((a,r) => a+(r.duration||0), 0);
+
+  const color = isMath ? 'var(--green)' : 'var(--purple)';
+
+  document.getElementById('resultsHeader').innerHTML = `
+    <div class="rh-box"><div class="rh-val" style="color:${color}">${total}</div><div class="rh-lbl">Jami testlar</div></div>
+    <div class="rh-box"><div class="rh-val" style="color:${color}">${avg}%</div><div class="rh-lbl">O'rtacha</div></div>
+    <div class="rh-box"><div class="rh-val" style="color:${color}">${best}%</div><div class="rh-lbl">Eng yaxshi</div></div>
+    <div class="rh-box"><div class="rh-val" style="color:${color}">${mins}</div><div class="rh-lbl">Daqiqa</div></div>`;
+
+  const list = document.getElementById('resultsList');
+  if (!results.length) {
+    list.innerHTML = `<div class="rf-empty">Hali hech qanday test ishlanmagan 📝</div>`;
+  } else {
+    const rows = results.slice().reverse().map(r => {
+      const cls = r.percent>=70?'score-high':r.percent>=40?'score-mid':'score-low';
+      const barClass = isMath ? 'math' : '';
+      return `<div class="rf-row">
+        <div><div style="font-weight:500;font-size:13px">${r.testName||'Test'}</div>
+          <div class="bar-wrap"><div class="bar-fill ${barClass}" style="width:${r.percent}%"></div></div>
+        </div>
+        <div style="font-size:13px;color:var(--text2)">${r.date||'—'}</div>
+        <div style="font-size:13px">${r.correct}/${r.total}</div>
+        <div><span class="score-pill ${cls}">${r.percent}%</span></div>
+        <div style="font-size:12px;color:var(--text3)">${r.duration||0} min</div>
+      </div>`;
+    }).join('');
+    list.innerHTML = `<div class="rf-row rf-head"><div>Test</div><div>Sana</div><div>Natija</div><div>%</div><div>Vaqt</div></div>${rows}`;
+  }
+}
+
+function clearResults() {
+  if (confirm('Bu fan natijalarini o\'chirishni xohlaysizmi?')) {
+    localStorage.removeItem(`al_results_${session?.login}_${currentResultSubject}`);
+    showSubjectResults(currentResultSubject);
+  }
+}
+
+function changeSubject() {
+  const s = JSON.parse(localStorage.getItem('al_user') || 'null');
+  if (s) { s.subject = null; localStorage.setItem('al_user', JSON.stringify(s)); }
+  location.href = 'subjects.html';
+}
+
+// Update sidebar badge
+const badge = document.getElementById('subjectBadge');
+if (badge) {
+  badge.textContent = subject === 'math' ? '📐 Matematika' : '🇬🇧 Ingliz tili';
+  badge.className = 'subject-badge ' + subject;
+}
+
+// Init: show current subject's results
+showSubjectResults(subject || 'english');
+</script>
+</body>
+</html>
